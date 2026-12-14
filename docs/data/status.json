@@ -27,6 +27,19 @@
      "note": "",
      "state": "open",
      "sec": 31.2
+    },
+    {
+     "t": "2026-12-14T22:03:44",
+     "p": 0.105,
+     "dom": 1,
+     "cnn": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "note": "",
+     "state": "open",
+     "sec": 30.5
     }
    ],
    "movie": "",
@@ -35,16 +48,16 @@
    "date": "2026-12-22",
    "special": true,
    "release_date": "",
-   "p": 0.3477,
+   "p": 0.1046,
    "dleft": 8,
    "interval_min": 10,
    "opened_at": "2026-12-14T21:55:38",
    "state": "open",
    "shot": "data/shots/wt-1222-sp.png",
-   "last_checked": "2026-12-14T21:59:23",
+   "last_checked": "2026-12-14T22:03:44",
    "last": {
-    "t": "2026-12-14T21:59:23",
-    "p": 0.348,
+    "t": "2026-12-14T22:03:44",
+    "p": 0.105,
     "dom": 1,
     "cnn": [
      0.0,
@@ -53,7 +66,7 @@
     ],
     "note": "",
     "state": "open",
-    "sec": 31.2
+    "sec": 30.5
    }
   },
   "wt-1223-sp": {
@@ -83,6 +96,19 @@
      "note": "",
      "state": "open",
      "sec": 22.2
+    },
+    {
+     "t": "2026-12-14T22:03:44",
+     "p": 0.074,
+     "dom": 1,
+     "cnn": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "note": "",
+     "state": "open",
+     "sec": 22.6
     }
    ],
    "movie": "",
@@ -91,16 +117,16 @@
    "date": "2026-12-23",
    "special": true,
    "release_date": "",
-   "p": 0.2607,
+   "p": 0.0742,
    "dleft": 9,
    "interval_min": 60,
    "opened_at": "2026-12-14T21:55:38",
    "state": "open",
    "shot": "data/shots/wt-1223-sp.png",
-   "last_checked": "2026-12-14T21:59:23",
+   "last_checked": "2026-12-14T22:03:44",
    "last": {
-    "t": "2026-12-14T21:59:23",
-    "p": 0.261,
+    "t": "2026-12-14T22:03:44",
+    "p": 0.074,
     "dom": 1,
     "cnn": [
      0.0,
@@ -109,7 +135,7 @@
     ],
     "note": "",
     "state": "open",
-    "sec": 22.2
+    "sec": 22.6
    }
   },
   "wt-1224-sp": {
@@ -139,6 +165,19 @@
      "note": "",
      "state": "open",
      "sec": 21.8
+    },
+    {
+     "t": "2026-12-14T22:03:44",
+     "p": 0.053,
+     "dom": 1,
+     "cnn": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "note": "",
+     "state": "open",
+     "sec": 22.2
     }
    ],
    "movie": "",
@@ -147,16 +186,16 @@
    "date": "2026-12-24",
    "special": true,
    "release_date": "",
-   "p": 0.1871,
+   "p": 0.0529,
    "dleft": 10,
    "interval_min": 60,
    "opened_at": "2026-12-14T21:55:38",
    "state": "open",
    "shot": "data/shots/wt-1224-sp.png",
-   "last_checked": "2026-12-14T21:59:23",
+   "last_checked": "2026-12-14T22:03:44",
    "last": {
-    "t": "2026-12-14T21:59:23",
-    "p": 0.187,
+    "t": "2026-12-14T22:03:44",
+    "p": 0.053,
     "dom": 1,
     "cnn": [
      0.0,
@@ -165,7 +204,7 @@
     ],
     "note": "",
     "state": "open",
-    "sec": 21.8
+    "sec": 22.2
    }
   },
   "ys-1224-sp": {
@@ -195,6 +234,19 @@
      "note": "",
      "state": "before",
      "sec": 20.8
+    },
+    {
+     "t": "2026-12-14T22:03:44",
+     "p": 0.053,
+     "dom": 0,
+     "cnn": [
+      0.59,
+      0.41,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 21.4
     }
    ],
    "movie": "",
@@ -203,15 +255,15 @@
    "date": "2026-12-24",
    "special": true,
    "release_date": "",
-   "p": 0.1871,
+   "p": 0.0529,
    "dleft": 10,
    "interval_min": 60,
    "state": "before",
    "shot": "data/shots/ys-1224-sp.png",
-   "last_checked": "2026-12-14T21:59:23",
+   "last_checked": "2026-12-14T22:03:44",
    "last": {
-    "t": "2026-12-14T21:59:23",
-    "p": 0.187,
+    "t": "2026-12-14T22:03:44",
+    "p": 0.053,
     "dom": 0,
     "cnn": [
      0.59,
@@ -220,93 +272,97 @@
     ],
     "note": "",
     "state": "before",
-    "sec": 20.8
+    "sec": 21.4
    }
   },
-  "ys-1225-sp": {
+  "ys-1228-sp": {
    "history": [
     {
-     "t": "2026-12-14T21:59:23",
-     "p": 0.13,
-     "dom": 1,
-     "cnn": [
-      0.004,
-      0.996,
-      0.0
-     ],
-     "note": "",
-     "state": "open",
-     "sec": 21.0
+     "t": "2026-12-14T22:03:44",
+     "p": 0.016,
+     "note": "2026-12-28이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 14.8
     }
    ],
    "movie": "",
    "theater": "용산",
    "region": "서울",
-   "date": "2026-12-25",
+   "date": "2026-12-28",
    "special": true,
    "release_date": "",
-   "p": 0.1304,
-   "dleft": 11,
+   "p": 0.0158,
+   "dleft": 14,
    "interval_min": 60,
-   "opened_at": "2026-12-14T21:59:23",
-   "state": "open",
-   "shot": "data/shots/ys-1225-sp.png",
-   "last_checked": "2026-12-14T21:59:23",
+   "state": "before",
+   "shot": "data/shots/ys-1228-sp.png",
+   "last_checked": "2026-12-14T22:03:44",
    "last": {
-    "t": "2026-12-14T21:59:23",
-    "p": 0.13,
-    "dom": 1,
-    "cnn": [
-     0.004,
-     0.996,
-     0.0
-    ],
-    "note": "",
-    "state": "open",
-    "sec": 21.0
+    "t": "2026-12-14T22:03:44",
+    "p": 0.016,
+    "note": "2026-12-28이(가) 아직 예매 달력에 없음",
+    "state": "before",
+    "sec": 14.8
    }
   },
-  "ys-1226-sp": {
+  "ys-1229-sp": {
    "history": [
     {
-     "t": "2026-12-14T21:59:23",
-     "p": 0.09,
-     "dom": 1,
-     "cnn": [
-      0.004,
-      0.996,
-      0.0
-     ],
-     "note": "",
-     "state": "open",
-     "sec": 20.6
+     "t": "2026-12-14T22:03:44",
+     "p": 0.012,
+     "note": "2026-12-29이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 14.5
     }
    ],
    "movie": "",
    "theater": "용산",
    "region": "서울",
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "special": true,
    "release_date": "",
-   "p": 0.0896,
-   "dleft": 12,
+   "p": 0.0122,
+   "dleft": 15,
    "interval_min": 60,
-   "opened_at": "2026-12-14T21:59:23",
-   "state": "open",
-   "shot": "data/shots/ys-1226-sp.png",
-   "last_checked": "2026-12-14T21:59:23",
+   "state": "before",
+   "shot": "data/shots/ys-1229-sp.png",
+   "last_checked": "2026-12-14T22:03:44",
    "last": {
-    "t": "2026-12-14T21:59:23",
-    "p": 0.09,
-    "dom": 1,
-    "cnn": [
-     0.004,
-     0.996,
-     0.0
-    ],
-    "note": "",
-    "state": "open",
-    "sec": 20.6
+    "t": "2026-12-14T22:03:44",
+    "p": 0.012,
+    "note": "2026-12-29이(가) 아직 예매 달력에 없음",
+    "state": "before",
+    "sec": 14.5
+   }
+  },
+  "ys-1230-sp": {
+   "history": [
+    {
+     "t": "2026-12-14T22:03:44",
+     "p": 0.01,
+     "note": "2026-12-30이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 14.6
+    }
+   ],
+   "movie": "",
+   "theater": "용산",
+   "region": "서울",
+   "date": "2026-12-30",
+   "special": true,
+   "release_date": "",
+   "p": 0.0096,
+   "dleft": 16,
+   "interval_min": 60,
+   "state": "before",
+   "shot": "data/shots/ys-1230-sp.png",
+   "last_checked": "2026-12-14T22:03:44",
+   "last": {
+    "t": "2026-12-14T22:03:44",
+    "p": 0.01,
+    "note": "2026-12-30이(가) 아직 예매 달력에 없음",
+    "state": "before",
+    "sec": 14.6
    }
   }
  },
@@ -336,6 +392,21 @@
    "skipped": [],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49291777068"
+  },
+  {
+   "t": "2026-12-14T22:03:44",
+   "checked": [
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp",
+    "ys-1230-sp"
+   ],
+   "skipped": [],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49292580649"
   }
  ],
  "order": [
@@ -343,8 +414,9 @@
   "wt-1223-sp",
   "wt-1224-sp",
   "ys-1224-sp",
-  "ys-1225-sp",
-  "ys-1226-sp"
+  "ys-1228-sp",
+  "ys-1229-sp",
+  "ys-1230-sp"
  ],
- "updated": "2026-12-14T21:59:23"
+ "updated": "2026-12-14T22:03:44"
 }
