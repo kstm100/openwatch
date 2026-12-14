@@ -224,6 +224,26 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
     <div><small>과제 2단계</small><b>깃허브에 등록해 실제로 감시</b><p>처음 만든 웹앱은 가상 예시만 보여 줘서, 저장소를 깃허브에 등록하고 깃허브 Actions가 10분마다 실제 예매 페이지를 확인하게 했습니다. 컴퓨터를 꺼 둬도 돌아가고, 결과는 깃허브 페이지로 누구나 봅니다.</p></div>
     <div class="now"><small>결과 · 12월 14일 첫 실행</small><b>실제 화면으로 판정</b><p>첫 실행에서 월드타워 스페셜관 12월 22~24일은 시간표 버튼과 CNN 확률 1.00으로 "예매 오픈", 용산 스페셜관 12월 24일은 "준비하고 있습니다"로 "오픈 전"을 잡았습니다. 지금의 상태는 맨 위 실시간 감시에서 볼 수 있습니다.</p></div>
   </div>
+  <style>
+  .lims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin-top:14px;padding:0;list-style:none}
+  @media(max-width:760px){.lims{grid-template-columns:minmax(0,1fr)}}
+  .lims li{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+  .lims b{font-size:16px}
+  .lims span{font-size:14px;color:var(--mut)}
+  .lims em{font-style:normal;color:var(--acc2)}
+  </style>
+  <h3 style="font:400 24px/1.2 var(--f-d);margin-top:36px">깃허브로 옮기며 생긴 한계</h3>
+  <p class="mut" style="margin-top:6px;max-width:70ch">내 컴퓨터에서 돌던 프로그램을 깃허브 서버로 옮기면서, 누구나 볼 수 있고 컴퓨터를 꺼도 돌아가게 된 대신 아래를 포기하거나 바꿨습니다.</p>
+  <ul class="lims">
+    <li><b>확인 주기: 30초 → 약 10분</b><span>깃허브 예약 실행은 최소 5분 간격이고, 서버가 붐비면 늦어지거나 건너뜁니다. 그래서 논문의 가변 주기(30·120·600초)를 10·20·60분으로 바꿨고, 오픈 뒤 알아차리기까지 길게는 수십 분이 걸릴 수 있습니다. <em>오픈 직후 좋은 좌석을 잡는 용도로는 로컬 프로그램보다 느립니다.</em></span></li>
+    <li><b>해외 서버에서 접속</b><span>깃허브 서버는 미국에 있습니다. 지금은 롯데시네마에 접속되지만, 사이트가 해외 접속이나 자동 접속을 막으면 모든 대상이 "확인 실패"가 됩니다.</span></li>
+    <li><b>롯데시네마만 감시</b><span>로컬 프로그램은 CGV·메가박스를 사용자가 직접 연 화면을 캡처하는 반자동 방식으로 지원했지만, 서버에는 사용자의 화면이 없어 이 방식을 쓸 수 없습니다.</span></li>
+    <li><b>감시 대상은 저장소 주인만 추가</b><span>로컬 대시보드에서는 바로 추가했지만, 공개 페이지에서 저장소에 쓰려면 비밀 토큰이 노출됩니다. 방문자는 볼 수만 있고, 추가는 targets.json을 고쳐야 합니다.</span></li>
+    <li><b>가벼운 모델만 사용</b><span>매 회차 새 서버에서 시작하므로 무거운 텐서플로와 MobileNetV2(논문에서 100%) 대신, numpy로 옮긴 소형 CNN 5개(처음 보는 날 정확도 96.4%)를 씁니다. 판정은 시간표 버튼 유무(HTML)를 함께 봐서 보완합니다.</span></li>
+    <li><b>한 회차가 대상 수에 비례해 길어짐</b><span>매번 크롬을 새로 띄우고 클릭 사이에 2.5초씩 쉬어 대상 하나에 20~30초가 걸립니다. 대상을 많이 넣으면 한 회차가 10분을 넘겨 다음 회차와 겹칠 수 있습니다.</span></li>
+    <li><b>결과가 저장소에 쌓임</b><span>회차마다 결과와 캡처를 커밋하므로 저장소 기록이 계속 늘어납니다. 캡처는 대상별 최신 한 장만 남기고, 저장소에 60일 동안 활동이 없으면 깃허브가 예약 실행을 멈춥니다.</span></li>
+    <li><b>알림은 디스코드만</b><span>알림 주소는 깃허브 비밀 설정(Secrets)에 넣어야 하고, 텔레그램 알림은 옮기지 않았습니다.</span></li>
+  </ul>
 </div></section>
 
 <style>
