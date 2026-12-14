@@ -200,12 +200,30 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .paperhead h3{font:400 clamp(20px,2.6vw,26px)/1.25 var(--f-d)}
 </style>
 <section class="row" id="paper"><div class="wrap">
-  <div class="rowhead"><h2>논문</h2><span class="note">이 웹앱의 바탕이 된 연구, 7쪽</span></div>
+  <div class="rowhead"><h2>논문</h2><span class="note">이 웹앱의 바탕이 된 연구, 7쪽 · 쪽을 누르면 크게 보입니다</span></div>
   <div class="paperhead">
     <div><h3>긴 단기 기억 신경망과 합성곱 신경망을 결합한 극장 예매 오픈 감지 시스템: 표본화 주기 최적화와 화면 분류</h3><p class="mut">백찬슬 · 한국외국어대학교 전자물리학과</p></div>
     <div class="tools"><a class="btn acc" href="paper.pdf" target="_blank" rel="noopener">PDF 새 탭에서 열기</a></div>
   </div>
   <div class="pages" id="pages"></div>
+  <style>
+  .story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px;counter-reset:st}
+  @media(max-width:900px){.story{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){.story{grid-template-columns:minmax(0,1fr)}}
+  .story div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:6px;align-content:start}
+  .story div.now{border-color:var(--acc)}
+  .story b{font:400 19px/1.25 var(--f-d)}
+  .story small{color:var(--acc2);font-weight:700;font-size:13px}
+  .story p{font-size:14px;color:var(--mut)}
+  </style>
+  <h3 style="font:400 24px/1.2 var(--f-d);margin-top:36px">연구에서 이 웹앱까지</h3>
+  <p class="mut" style="margin-top:6px;max-width:70ch">특별관 예매가 열렸는지 보려고 예매 페이지를 계속 새로고침하던 불편에서 시작한 연구를, 이번 과제에서 누구나 쓸 수 있는 웹앱으로 옮기며 아래 과정을 더했습니다.</p>
+  <div class="story">
+    <div><small>출발 · 10~11월</small><b>불편을 연구로</b><p>예매가 언제 열릴지 몰라 매번 새로고침하던 문제를 "언제 확인할지(LSTM)"와 "열렸는지 판정(CNN)"으로 나눴습니다. 롯데시네마 4개 극장 화면 864장을 모아 학습하고, 결과를 위 논문으로 정리했습니다. 이때 감시 프로그램은 제 컴퓨터에서만 돌았습니다.</p></div>
+    <div><small>과제 1단계</small><b>웹앱으로 옮기기</b><p>학습한 모델의 가중치를 꺼내 자바스크립트와 numpy로 같은 계산을 다시 구현했습니다. 원래 모델과 점수가 소수 다섯째 자리까지 같은지 확인한 뒤, 텐서플로 없이 브라우저와 서버 어디서나 돌게 했습니다.</p></div>
+    <div><small>과제 2단계</small><b>깃허브에 등록해 실제로 감시</b><p>처음 만든 웹앱은 가상 예시만 보여 줘서, 저장소를 깃허브에 등록하고 깃허브 Actions가 10분마다 실제 예매 페이지를 확인하게 했습니다. 컴퓨터를 꺼 둬도 돌아가고, 결과는 깃허브 페이지로 누구나 봅니다.</p></div>
+    <div class="now"><small>결과 · 12월 14일 첫 실행</small><b>실제 화면으로 판정</b><p>첫 실행에서 월드타워 스페셜관 12월 22~24일은 시간표 버튼과 CNN 확률 1.00으로 "예매 오픈", 용산 스페셜관 12월 24일은 "준비하고 있습니다"로 "오픈 전"을 잡았습니다. 지금의 상태는 맨 위 실시간 감시에서 볼 수 있습니다.</p></div>
+  </div>
 </div></section>
 
 <style>
