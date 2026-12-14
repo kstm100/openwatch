@@ -1,0 +1,196 @@
+{
+ "targets": {
+  "wt-1222-sp": {
+   "history": [
+    {
+     "t": "2026-12-14T21:55:38",
+     "p": 0.348,
+     "dom": 1,
+     "cnn": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "note": "",
+     "state": "open",
+     "sec": 32.5
+    }
+   ],
+   "movie": "",
+   "theater": "월드타워",
+   "region": "서울",
+   "date": "2026-12-22",
+   "special": true,
+   "release_date": "",
+   "p": 0.3477,
+   "dleft": 8,
+   "interval_min": 10,
+   "opened_at": "2026-12-14T21:55:38",
+   "state": "open",
+   "shot": "data/shots/wt-1222-sp.png",
+   "last_checked": "2026-12-14T21:55:38",
+   "last": {
+    "t": "2026-12-14T21:55:38",
+    "p": 0.348,
+    "dom": 1,
+    "cnn": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "note": "",
+    "state": "open",
+    "sec": 32.5
+   }
+  },
+  "wt-1223-sp": {
+   "history": [
+    {
+     "t": "2026-12-14T21:55:38",
+     "p": 0.261,
+     "dom": 1,
+     "cnn": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "note": "",
+     "state": "open",
+     "sec": 21.9
+    }
+   ],
+   "movie": "",
+   "theater": "월드타워",
+   "region": "서울",
+   "date": "2026-12-23",
+   "special": true,
+   "release_date": "",
+   "p": 0.2607,
+   "dleft": 9,
+   "interval_min": 60,
+   "opened_at": "2026-12-14T21:55:38",
+   "state": "open",
+   "shot": "data/shots/wt-1223-sp.png",
+   "last_checked": "2026-12-14T21:55:38",
+   "last": {
+    "t": "2026-12-14T21:55:38",
+    "p": 0.261,
+    "dom": 1,
+    "cnn": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "note": "",
+    "state": "open",
+    "sec": 21.9
+   }
+  },
+  "wt-1224-sp": {
+   "history": [
+    {
+     "t": "2026-12-14T21:55:38",
+     "p": 0.187,
+     "dom": 1,
+     "cnn": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "note": "",
+     "state": "open",
+     "sec": 23.0
+    }
+   ],
+   "movie": "",
+   "theater": "월드타워",
+   "region": "서울",
+   "date": "2026-12-24",
+   "special": true,
+   "release_date": "",
+   "p": 0.1871,
+   "dleft": 10,
+   "interval_min": 60,
+   "opened_at": "2026-12-14T21:55:38",
+   "state": "open",
+   "shot": "data/shots/wt-1224-sp.png",
+   "last_checked": "2026-12-14T21:55:38",
+   "last": {
+    "t": "2026-12-14T21:55:38",
+    "p": 0.187,
+    "dom": 1,
+    "cnn": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "note": "",
+    "state": "open",
+    "sec": 23.0
+   }
+  },
+  "ys-1224-sp": {
+   "history": [
+    {
+     "t": "2026-12-14T21:55:38",
+     "p": 0.187,
+     "dom": 0,
+     "cnn": [
+      0.59,
+      0.41,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 20.2
+    }
+   ],
+   "movie": "",
+   "theater": "용산",
+   "region": "서울",
+   "date": "2026-12-24",
+   "special": true,
+   "release_date": "",
+   "p": 0.1871,
+   "dleft": 10,
+   "interval_min": 60,
+   "state": "before",
+   "shot": "data/shots/ys-1224-sp.png",
+   "last_checked": "2026-12-14T21:55:38",
+   "last": {
+    "t": "2026-12-14T21:55:38",
+    "p": 0.187,
+    "dom": 0,
+    "cnn": [
+     0.59,
+     0.41,
+     0.0
+    ],
+    "note": "",
+    "state": "before",
+    "sec": 20.2
+   }
+  }
+ },
+ "runs": [
+  {
+   "t": "2026-12-14T21:55:38",
+   "checked": [
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp"
+   ],
+   "skipped": [],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49291102548"
+  }
+ ],
+ "order": [
+  "wt-1222-sp",
+  "wt-1223-sp",
+  "wt-1224-sp",
+  "ys-1224-sp"
+ ],
+ "updated": "2026-12-14T21:55:38"
+}
