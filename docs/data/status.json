@@ -14,6 +14,19 @@
      "note": "",
      "state": "open",
      "sec": 32.5
+    },
+    {
+     "t": "2026-12-14T21:59:23",
+     "p": 0.348,
+     "dom": 1,
+     "cnn": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "note": "",
+     "state": "open",
+     "sec": 31.2
     }
    ],
    "movie": "",
@@ -28,9 +41,9 @@
    "opened_at": "2026-12-14T21:55:38",
    "state": "open",
    "shot": "data/shots/wt-1222-sp.png",
-   "last_checked": "2026-12-14T21:55:38",
+   "last_checked": "2026-12-14T21:59:23",
    "last": {
-    "t": "2026-12-14T21:55:38",
+    "t": "2026-12-14T21:59:23",
     "p": 0.348,
     "dom": 1,
     "cnn": [
@@ -40,7 +53,7 @@
     ],
     "note": "",
     "state": "open",
-    "sec": 32.5
+    "sec": 31.2
    }
   },
   "wt-1223-sp": {
@@ -57,6 +70,19 @@
      "note": "",
      "state": "open",
      "sec": 21.9
+    },
+    {
+     "t": "2026-12-14T21:59:23",
+     "p": 0.261,
+     "dom": 1,
+     "cnn": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "note": "",
+     "state": "open",
+     "sec": 22.2
     }
    ],
    "movie": "",
@@ -71,9 +97,9 @@
    "opened_at": "2026-12-14T21:55:38",
    "state": "open",
    "shot": "data/shots/wt-1223-sp.png",
-   "last_checked": "2026-12-14T21:55:38",
+   "last_checked": "2026-12-14T21:59:23",
    "last": {
-    "t": "2026-12-14T21:55:38",
+    "t": "2026-12-14T21:59:23",
     "p": 0.261,
     "dom": 1,
     "cnn": [
@@ -83,7 +109,7 @@
     ],
     "note": "",
     "state": "open",
-    "sec": 21.9
+    "sec": 22.2
    }
   },
   "wt-1224-sp": {
@@ -100,6 +126,19 @@
      "note": "",
      "state": "open",
      "sec": 23.0
+    },
+    {
+     "t": "2026-12-14T21:59:23",
+     "p": 0.187,
+     "dom": 1,
+     "cnn": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "note": "",
+     "state": "open",
+     "sec": 21.8
     }
    ],
    "movie": "",
@@ -114,9 +153,9 @@
    "opened_at": "2026-12-14T21:55:38",
    "state": "open",
    "shot": "data/shots/wt-1224-sp.png",
-   "last_checked": "2026-12-14T21:55:38",
+   "last_checked": "2026-12-14T21:59:23",
    "last": {
-    "t": "2026-12-14T21:55:38",
+    "t": "2026-12-14T21:59:23",
     "p": 0.187,
     "dom": 1,
     "cnn": [
@@ -126,7 +165,7 @@
     ],
     "note": "",
     "state": "open",
-    "sec": 23.0
+    "sec": 21.8
    }
   },
   "ys-1224-sp": {
@@ -143,6 +182,19 @@
      "note": "",
      "state": "before",
      "sec": 20.2
+    },
+    {
+     "t": "2026-12-14T21:59:23",
+     "p": 0.187,
+     "dom": 0,
+     "cnn": [
+      0.59,
+      0.41,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 20.8
     }
    ],
    "movie": "",
@@ -156,9 +208,9 @@
    "interval_min": 60,
    "state": "before",
    "shot": "data/shots/ys-1224-sp.png",
-   "last_checked": "2026-12-14T21:55:38",
+   "last_checked": "2026-12-14T21:59:23",
    "last": {
-    "t": "2026-12-14T21:55:38",
+    "t": "2026-12-14T21:59:23",
     "p": 0.187,
     "dom": 0,
     "cnn": [
@@ -168,7 +220,93 @@
     ],
     "note": "",
     "state": "before",
-    "sec": 20.2
+    "sec": 20.8
+   }
+  },
+  "ys-1225-sp": {
+   "history": [
+    {
+     "t": "2026-12-14T21:59:23",
+     "p": 0.13,
+     "dom": 1,
+     "cnn": [
+      0.004,
+      0.996,
+      0.0
+     ],
+     "note": "",
+     "state": "open",
+     "sec": 21.0
+    }
+   ],
+   "movie": "",
+   "theater": "용산",
+   "region": "서울",
+   "date": "2026-12-25",
+   "special": true,
+   "release_date": "",
+   "p": 0.1304,
+   "dleft": 11,
+   "interval_min": 60,
+   "opened_at": "2026-12-14T21:59:23",
+   "state": "open",
+   "shot": "data/shots/ys-1225-sp.png",
+   "last_checked": "2026-12-14T21:59:23",
+   "last": {
+    "t": "2026-12-14T21:59:23",
+    "p": 0.13,
+    "dom": 1,
+    "cnn": [
+     0.004,
+     0.996,
+     0.0
+    ],
+    "note": "",
+    "state": "open",
+    "sec": 21.0
+   }
+  },
+  "ys-1226-sp": {
+   "history": [
+    {
+     "t": "2026-12-14T21:59:23",
+     "p": 0.09,
+     "dom": 1,
+     "cnn": [
+      0.004,
+      0.996,
+      0.0
+     ],
+     "note": "",
+     "state": "open",
+     "sec": 20.6
+    }
+   ],
+   "movie": "",
+   "theater": "용산",
+   "region": "서울",
+   "date": "2026-12-26",
+   "special": true,
+   "release_date": "",
+   "p": 0.0896,
+   "dleft": 12,
+   "interval_min": 60,
+   "opened_at": "2026-12-14T21:59:23",
+   "state": "open",
+   "shot": "data/shots/ys-1226-sp.png",
+   "last_checked": "2026-12-14T21:59:23",
+   "last": {
+    "t": "2026-12-14T21:59:23",
+    "p": 0.09,
+    "dom": 1,
+    "cnn": [
+     0.004,
+     0.996,
+     0.0
+    ],
+    "note": "",
+    "state": "open",
+    "sec": 20.6
    }
   }
  },
@@ -184,13 +322,29 @@
    "skipped": [],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49291102548"
+  },
+  {
+   "t": "2026-12-14T21:59:23",
+   "checked": [
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp",
+    "ys-1225-sp",
+    "ys-1226-sp"
+   ],
+   "skipped": [],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49291777068"
   }
  ],
  "order": [
   "wt-1222-sp",
   "wt-1223-sp",
   "wt-1224-sp",
-  "ys-1224-sp"
+  "ys-1224-sp",
+  "ys-1225-sp",
+  "ys-1226-sp"
  ],
- "updated": "2026-12-14T21:55:38"
+ "updated": "2026-12-14T21:59:23"
 }
