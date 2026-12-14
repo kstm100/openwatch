@@ -5,16 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오픈워치 — 특별관 예매 오픈 알리미</title>
 <meta name="description" content="롯데시네마 특별관 예매 오픈을 깃허브 Actions가 10분마다 실제로 확인하고, LSTM 예측과 CNN 판정 결과를 보여 주는 웹앱. 영화와 극장, 상영일을 등록하면 브라우저 안에서 LSTM이 시간대별 오픈 예측 점수를 계산하고, 예매 화면 캡처를 올리면 CNN이 오픈 전·오픈·오류를 판정한다. 어두운 배경에 가로로 넘기는 카드 줄이 있는 OTT 스트리밍 사이트 같은 화면이며, 표본화 시뮬레이터와 연구 논문 보기가 함께 있다.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Pretendard Variable";font-weight:45 920;font-style:normal;font-display:swap;src:url(fonts/PretendardVariable.woff2) format("woff2-variations")}</style>
 <style>
-:root{color-scheme:dark;--bg:#0b0b10;--bg2:#15151d;--card:#1d1d27;--line:#2c2c39;--ink:#f3f3f6;--mut:#a3a3b2;--acc:#ff5a4e;--acc2:#ffb199;--ok:#35d07f;--warn:#ffbf3c;--err:#ff7a7a;--f-d:"Black Han Sans","Noto Sans KR",sans-serif;--f-b:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+:root{color-scheme:dark;--bg:#0b0b10;--bg2:#15151d;--card:#1d1d27;--line:#2c2c39;--ink:#f3f3f6;--mut:#a3a3b2;--acc:#ff5a4e;--acc2:#ffb199;--ok:#35d07f;--warn:#ffbf3c;--err:#ff7a7a;--f-d:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-b:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.1}
-h2{font:400 clamp(24px,3.2vw,32px)/1.1 var(--f-d)}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-0.02em}
+h2{font:800 clamp(24px,3.2vw,32px)/1.1 var(--f-d)}
 p{margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -35,7 +34,7 @@ button{cursor:pointer}
 <style>
 nav.top{position:sticky;top:0;z-index:20;background:linear-gradient(#0b0b10 40%,rgba(11,11,16,.85));backdrop-filter:blur(6px)}
 nav.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
-.logo{flex:none;font:400 26px/1 var(--f-d);color:var(--acc);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.logo{flex:none;font:900 26px/1 var(--f-d);color:var(--acc);letter-spacing:-0.01em;text-decoration:none;white-space:nowrap}
 .logo span{color:var(--ink)}
 nav.top ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
 nav.top a.l{color:var(--mut);text-decoration:none;font-size:15px;white-space:nowrap;padding:10px 0;display:block}
@@ -60,7 +59,7 @@ nav.top a.l:hover{color:var(--ink)}
 .tag i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:end}@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}.shotbox{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6);max-height:420px;display:grid;place-items:center}.shotbox img{width:100%;height:auto;display:block}.shotbox p{color:#555;padding:24px;font-size:14px}.state{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:18px;padding:6px 12px;border-radius:6px;width:fit-content}.s-open{background:#123d27;color:var(--ok)}.s-before{background:#2a2a36;color:#d6d6de}.s-fail,.s-error{background:#3a2a0c;color:var(--warn)}.s-ended,.s-wait{background:#222;color:var(--mut)}
-.hero h1{font:400 clamp(40px,7vw,76px)/1.02 var(--f-d);max-width:14ch}
+.hero h1{font:800 clamp(40px,7vw,76px)/1.02 var(--f-d);max-width:14ch}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mut);font-size:15px}
 .hero .meta b{color:var(--ink)}
 .ribbon{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;max-width:760px;align-items:end;height:110px}
@@ -99,7 +98,7 @@ section.row{padding-block:28px}
 .tile .art{position:absolute;inset:0}
 .tile .shade{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.85))}
 .tile .t{position:absolute;left:14px;right:14px;bottom:12px;display:grid;gap:4px}
-.tile .t b{font:400 22px/1.1 var(--f-d)}
+.tile .t b{font:800 22px/1.1 var(--f-d)}
 .tile .t small{font-size:13px;color:#d6d6de}
 .chip{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px;background:rgba(0,0,0,.6)}
 .chip.r{left:auto;right:10px}
@@ -137,7 +136,7 @@ section.row{padding-block:28px}
 .bar .tr{height:14px;background:#2a2a36;border-radius:7px;overflow:hidden}
 .bar .tr i{display:block;height:100%;width:0;border-radius:7px;transition:width .5s}
 .bar span:last-child{text-align:end;font-variant-numeric:tabular-nums}
-.verdict{font:400 30px/1.1 var(--f-d)}
+.verdict{font:800 30px/1.1 var(--f-d)}
 .msg{font-size:15px;padding:10px 12px;border-radius:6px;background:#2a1517;color:var(--err);display:none}
 .msg.show{display:block}
 .prog{height:6px;background:#2a2a36;border-radius:3px;overflow:hidden}
@@ -168,7 +167,7 @@ section.row{padding-block:28px}
 .simgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:820px){.simgrid{grid-template-columns:minmax(0,1fr)}}
 #chart{width:100%;height:320px;display:block}
-.big{font:400 40px/1 var(--f-d)}
+.big{font:800 40px/1 var(--f-d)}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .kpis div{display:grid;gap:4px}
 input[type=range]{width:100%;accent-color:var(--acc);height:44px}
@@ -197,7 +196,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .pages img{display:block;width:100%;height:auto}
 .paperhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:12px}
 @media(max-width:640px){.paperhead{grid-template-columns:minmax(0,1fr)}}
-.paperhead h3{font:400 clamp(20px,2.6vw,26px)/1.25 var(--f-d)}
+.paperhead h3{font:800 clamp(20px,2.6vw,26px)/1.25 var(--f-d)}
 </style>
 <section class="row" id="paper"><div class="wrap">
   <div class="rowhead"><h2>논문</h2><span class="note">이 웹앱의 바탕이 된 연구, 7쪽 · 쪽을 누르면 크게 보입니다</span></div>
@@ -212,11 +211,11 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
   @media(max-width:520px){.story{grid-template-columns:minmax(0,1fr)}}
   .story div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:6px;align-content:start}
   .story div.now{border-color:var(--acc)}
-  .story b{font:400 19px/1.25 var(--f-d)}
+  .story b{font:800 19px/1.25 var(--f-d)}
   .story small{color:var(--acc2);font-weight:700;font-size:13px}
   .story p{font-size:14px;color:var(--mut)}
   </style>
-  <h3 style="font:400 24px/1.2 var(--f-d);margin-top:36px">연구에서 이 웹앱까지</h3>
+  <h3 style="font:800 24px/1.2 var(--f-d);margin-top:36px">연구에서 이 웹앱까지</h3>
   <p class="mut" style="margin-top:6px;max-width:70ch">특별관 예매가 열렸는지 보려고 예매 페이지를 계속 새로고침하던 불편에서 시작한 연구를, 이번 과제에서 누구나 쓸 수 있는 웹앱으로 옮기며 아래 과정을 더했습니다.</p>
   <div class="story">
     <div><small>출발 · 10~11월</small><b>불편을 연구로</b><p>예매가 언제 열릴지 몰라 매번 새로고침하던 문제를 "언제 확인할지(LSTM)"와 "열렸는지 판정(CNN)"으로 나눴습니다. 롯데시네마 4개 극장 화면 864장을 모아 학습하고, 결과를 위 논문으로 정리했습니다. 이때 감시 프로그램은 제 컴퓨터에서만 돌았습니다.</p></div>
@@ -232,7 +231,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
   .lims span{font-size:14px;color:var(--mut)}
   .lims em{font-style:normal;color:var(--acc2)}
   </style>
-  <h3 style="font:400 24px/1.2 var(--f-d);margin-top:36px">깃허브로 옮기며 생긴 한계</h3>
+  <h3 style="font:800 24px/1.2 var(--f-d);margin-top:36px">깃허브로 옮기며 생긴 한계</h3>
   <p class="mut" style="margin-top:6px;max-width:70ch">내 컴퓨터에서 돌던 프로그램을 깃허브 서버로 옮기면서, 누구나 볼 수 있고 컴퓨터를 꺼도 돌아가게 된 대신 아래를 포기하거나 바꿨습니다.</p>
   <ul class="lims">
     <li><b>확인 주기: 30초 → 약 10분</b><span>깃허브 예약 실행은 최소 5분 간격이고, 서버가 붐비면 늦어지거나 건너뜁니다. 그래서 논문의 가변 주기(30·120·600초)를 10·20·60분으로 바꿨고, 오픈 뒤 알아차리기까지 길게는 수십 분이 걸릴 수 있습니다. <em>오픈 직후 좋은 좌석을 잡는 용도로는 로컬 프로그램보다 느립니다.</em></span></li>
@@ -253,13 +252,13 @@ footer .wrap{display:grid;gap:8px}
 <footer><div class="wrap">
   <p><b style="color:var(--ink)">작동 방식.</b> 깃허브 Actions가 약 10분마다 롯데시네마 예매 페이지(robots.txt에서 허용된 페이지)를 열어 극장·날짜·스페셜관 탭을 고르고 시간표 패널만 캡처합니다. 시간표 버튼 유무(HTML)와 CNN 5개가 판정하고, 결과를 이 페이지가 읽습니다. 클릭 사이에 2.5초씩 쉬고, 예측 점수가 낮은 대상은 1시간에 한 번만 확인해 서버 부하를 줄입니다.</p>
   <p><b style="color:var(--ink)">알려진 제한.</b> 깃허브 예약 실행은 늦어지거나 건너뛰어질 수 있어 30초 단위 감시는 하지 않습니다. LSTM은 실제 오픈 기록이 아닌 가정으로 만든 기록 300건으로 학습했습니다. CNN은 롯데시네마 4개 극장 화면으로만 학습했습니다. 이 페이지는 예매를 대신하지 않으며, 예매는 롯데시네마에서 직접 합니다.</p>
-  <p>소스: <a href="https://github.com/kstm100/openwatch" style="color:var(--acc2)">github.com/kstm100/openwatch</a> · 예시 오류 이미지는 직접 만든 가상 이미지입니다.</p>
+  <p>소스: <a href="https://github.com/kstm100/openwatch" style="color:var(--acc2)">github.com/kstm100/openwatch</a> · 예시 오류 이미지는 직접 만든 가상 이미지입니다. · 글꼴: Pretendard (SIL OFL 1.1)</p>
 </div></footer>
 <style>
 dialog{border:0;border-radius:12px;padding:0;background:var(--bg2);color:var(--ink);width:min(720px,94vw);max-height:92vh;box-shadow:0 30px 80px rgba(0,0,0,.7)}
 dialog::backdrop{background:rgba(0,0,0,.7)}
 .dhead{position:relative;padding:28px 24px 20px;background:var(--card)}
-.dhead h3{font:400 30px/1.1 var(--f-d);padding-right:44px}
+.dhead h3{font:800 30px/1.1 var(--f-d);padding-right:44px}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);font-size:22px}
 .dbody{padding:20px 24px 24px;display:grid;gap:18px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
