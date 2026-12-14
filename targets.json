@@ -2,5 +2,7 @@
   {"id": "wt-1222-sp", "movie": "", "theater": "월드타워", "region": "서울", "date": "2026-12-22", "special": true, "release_date": ""},
   {"id": "wt-1223-sp", "movie": "", "theater": "월드타워", "region": "서울", "date": "2026-12-23", "special": true, "release_date": ""},
   {"id": "wt-1224-sp", "movie": "", "theater": "월드타워", "region": "서울", "date": "2026-12-24", "special": true, "release_date": ""},
-  {"id": "ys-1224-sp", "movie": "", "theater": "용산", "region": "서울", "date": "2026-12-24", "special": true, "release_date": ""}
+  {"id": "ys-1224-sp", "movie": "", "theater": "용산", "region": "서울", "date": "2026-12-24", "special": true, "release_date": ""},
+  {"id": "ys-1225-sp", "movie": "", "theater": "용산", "region": "서울", "date": "2026-12-25", "special": true, "release_date": ""},
+  {"id": "ys-1226-sp", "movie": "", "theater": "용산", "region": "서울", "date": "2026-12-26", "special": true, "release_date": ""}
 ]
