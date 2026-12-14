@@ -307,7 +307,8 @@ const liveList = () => status ? (status.order || Object.keys(status.targets)).ma
 function renderHero() {
   const list = liveList();
   if (!status) return;
-  const rank = t => (t.state === "open" ? 3 : t.state === "ended" ? -1 : 1) + (t.p || 0);
+  const fresh = t => t.opened_at && Date.now() - kstMs(t.opened_at) < DAY;
+  const rank = t => t.state === "ended" ? -1 : fresh(t) ? 3 : t.state === "open" ? 0.5 : 1 + (t.p || 0) + Math.max(0, 1 - (t.dleft || 0) / 30);
   const t = list.slice().sort((a, b) => rank(b) - rank(a))[0];
   if (!t) { $("#h-title").textContent = "감시 대상이 없습니다"; return; }
   $("#h-open").dataset.id = t.id;
