@@ -1,0 +1,4 @@
+selenium>=4.20
+numpy
+pillow
+requests
