@@ -1264,6 +1264,51 @@
     "state": "open",
     "sec": 21.8
    }
+  },
+  "wt-1229-sp-2i12": {
+   "history": [
+    {
+     "t": "2026-12-15T19:23:04",
+     "p": 0.229,
+     "dom": 1,
+     "cnn": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "note": "",
+     "state": "open",
+     "sec": 60.8
+    }
+   ],
+   "movie": "",
+   "theater": "월드타워",
+   "region": "서울",
+   "date": "2026-12-29",
+   "special": true,
+   "release_date": "",
+   "added": "2026-12-15T19:21:34",
+   "via": "issue #1",
+   "p": 0.2293,
+   "dleft": 14,
+   "interval_min": 60,
+   "opened_at": "2026-12-15T19:23:04",
+   "state": "open",
+   "shot": "data/shots/wt-1229-sp-2i12.png",
+   "last_checked": "2026-12-15T19:23:04",
+   "last": {
+    "t": "2026-12-15T19:23:04",
+    "p": 0.229,
+    "dom": 1,
+    "cnn": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "note": "",
+    "state": "open",
+    "sec": 60.8
+   }
   }
  },
  "runs": [
@@ -2036,9 +2081,33 @@
    ],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49509625678"
+  },
+  {
+   "t": "2026-12-15T19:23:04",
+   "checked": [
+    "wt-1229-sp-2i12"
+   ],
+   "skipped": [
+    "kd-1225-sp",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp",
+    "ys-1230-sp"
+   ],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49509625678"
   }
  ],
  "order": [
+  "wt-1229-sp-2i12",
   "kd-1225-sp",
   "kd-1224-sp",
   "gp-1225-sp",
@@ -2053,8 +2122,9 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-15T19:16:15",
+ "updated": "2026-12-15T19:23:04",
  "_ids": [
+  "wt-1229-sp-2i12",
   "kd-1225-sp",
   "kd-1224-sp",
   "gp-1225-sp",
