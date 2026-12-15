@@ -63,7 +63,11 @@ def main():
     for t in targets:
         if t["theater"] == theater and t["date"] == date and bool(t.get("special")) == special:
             out(False, f"이미 감시 중입니다: {theater} {'스페셜관' if special else '전체'} {date} (id {t['id']})")
-    active = [t for t in targets if t["date"] >= today.isoformat()]
+    try:  # 이미 오픈이 확인된 대상은 더 확인하지 않으므로 세지 않는다
+        states = json.loads((ROOT / "docs/data/status.json").read_text(encoding="utf-8")).get("targets", {})
+    except (OSError, ValueError):
+        states = {}
+    active = [t for t in targets if t["date"] >= today.isoformat() and states.get(t["id"], {}).get("state") != "open"]
     if len(active) >= MAX_ACTIVE:
         out(False, f"감시 대상이 이미 {MAX_ACTIVE}개라 더 넣을 수 없습니다(한 회차가 너무 길어지는 것을 막기 위해).")
 
