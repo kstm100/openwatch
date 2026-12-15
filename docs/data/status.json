@@ -396,6 +396,13 @@
      "note": "2026-12-28이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 14.4
+    },
+    {
+     "t": "2026-12-15T17:54:28",
+     "p": 0.601,
+     "note": "2026-12-28이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 21.2
     }
    ],
    "movie": "",
@@ -409,13 +416,13 @@
    "interval_min": 20,
    "state": "before",
    "shot": "data/shots/ys-1228-sp.png",
-   "last_checked": "2026-12-15T17:34:25",
+   "last_checked": "2026-12-15T17:54:28",
    "last": {
-    "t": "2026-12-15T17:34:25",
+    "t": "2026-12-15T17:54:28",
     "p": 0.601,
     "note": "2026-12-28이(가) 아직 예매 달력에 없음",
     "state": "before",
-    "sec": 14.4
+    "sec": 21.2
    },
    "added": null,
    "via": null
@@ -448,6 +455,13 @@
      "p": 0.536,
      "state": "fail",
      "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    },
+    {
+     "t": "2026-12-15T17:54:28",
+     "p": 0.536,
+     "note": "2026-12-29이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 14.6
     }
    ],
    "movie": "",
@@ -461,12 +475,13 @@
    "interval_min": 20,
    "state": "before",
    "shot": "data/shots/ys-1229-sp.png",
-   "last_checked": "2026-12-15T17:34:25",
+   "last_checked": "2026-12-15T17:54:28",
    "last": {
-    "t": "2026-12-15T17:34:25",
+    "t": "2026-12-15T17:54:28",
     "p": 0.536,
-    "state": "fail",
-    "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    "note": "2026-12-29이(가) 아직 예매 달력에 없음",
+    "state": "before",
+    "sec": 14.6
    },
    "added": null,
    "via": null
@@ -499,6 +514,13 @@
      "note": "2026-12-30이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 14.5
+    },
+    {
+     "t": "2026-12-15T17:54:28",
+     "p": 0.462,
+     "note": "2026-12-30이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 14.5
     }
    ],
    "movie": "",
@@ -512,9 +534,9 @@
    "interval_min": 20,
    "state": "before",
    "shot": "data/shots/ys-1230-sp.png",
-   "last_checked": "2026-12-15T17:34:25",
+   "last_checked": "2026-12-15T17:54:28",
    "last": {
-    "t": "2026-12-15T17:34:25",
+    "t": "2026-12-15T17:54:28",
     "p": 0.462,
     "note": "2026-12-30이(가) 아직 예매 달력에 없음",
     "state": "before",
@@ -1252,6 +1274,28 @@
    ],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49500740336"
+  },
+  {
+   "t": "2026-12-15T17:54:28",
+   "checked": [
+    "ys-1228-sp",
+    "ys-1229-sp",
+    "ys-1230-sp"
+   ],
+   "skipped": [
+    "kd-1225-sp",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp"
+   ],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49500740336"
   }
  ],
  "order": [
@@ -1269,7 +1313,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-15T17:51:27",
+ "updated": "2026-12-15T17:54:28",
  "_ids": [
   "kd-1225-sp",
   "kd-1224-sp",
