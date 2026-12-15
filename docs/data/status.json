@@ -279,6 +279,12 @@
      "note": "",
      "state": "before",
      "sec": 38.7
+    },
+    {
+     "t": "2026-12-15T17:14:02",
+     "p": 0.784,
+     "state": "fail",
+     "note": "TimeoutException: Message: timeout: Timed out receiving message from renderer: 59.622\n  (Session info: chrome=158.0.8127.88)\nStacktrace:\n#0 0x573840c6308a <unknown>\n#1 0x573840456935 <unknown>\n#2 0x5738404466dd <unknow"
     }
    ],
    "movie": "",
@@ -292,19 +298,12 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1224-sp.png",
-   "last_checked": "2026-12-15T17:04:45",
+   "last_checked": "2026-12-15T17:14:02",
    "last": {
-    "t": "2026-12-15T17:04:45",
+    "t": "2026-12-15T17:14:02",
     "p": 0.784,
-    "dom": 0,
-    "cnn": [
-     0.603,
-     0.397,
-     0.0
-    ],
-    "note": "",
-    "state": "before",
-    "sec": 38.7
+    "state": "fail",
+    "note": "TimeoutException: Message: timeout: Timed out receiving message from renderer: 59.622\n  (Session info: chrome=158.0.8127.88)\nStacktrace:\n#0 0x573840c6308a <unknown>\n#1 0x573840456935 <unknown>\n#2 0x5738404466dd <unknow"
    },
    "added": null,
    "via": null
@@ -324,6 +323,13 @@
      "note": "2026-12-28이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 15.3
+    },
+    {
+     "t": "2026-12-15T17:14:02",
+     "p": 0.601,
+     "note": "2026-12-28이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 16.2
     }
    ],
    "movie": "",
@@ -337,13 +343,13 @@
    "interval_min": 20,
    "state": "before",
    "shot": "data/shots/ys-1228-sp.png",
-   "last_checked": "2026-12-15T16:55:22",
+   "last_checked": "2026-12-15T17:14:02",
    "last": {
-    "t": "2026-12-15T16:55:22",
-    "p": 0.676,
+    "t": "2026-12-15T17:14:02",
+    "p": 0.601,
     "note": "2026-12-28이(가) 아직 예매 달력에 없음",
     "state": "before",
-    "sec": 15.3
+    "sec": 16.2
    },
    "added": null,
    "via": null
@@ -363,6 +369,13 @@
      "note": "2026-12-29이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 14.3
+    },
+    {
+     "t": "2026-12-15T17:14:02",
+     "p": 0.536,
+     "note": "2026-12-29이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 14.3
     }
    ],
    "movie": "",
@@ -376,10 +389,10 @@
    "interval_min": 20,
    "state": "before",
    "shot": "data/shots/ys-1229-sp.png",
-   "last_checked": "2026-12-15T16:55:22",
+   "last_checked": "2026-12-15T17:14:02",
    "last": {
-    "t": "2026-12-15T16:55:22",
-    "p": 0.616,
+    "t": "2026-12-15T17:14:02",
+    "p": 0.536,
     "note": "2026-12-29이(가) 아직 예매 달력에 없음",
     "state": "before",
     "sec": 14.3
@@ -402,6 +415,12 @@
      "note": "2026-12-30이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 14.3
+    },
+    {
+     "t": "2026-12-15T17:14:02",
+     "p": 0.462,
+     "state": "fail",
+     "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
     }
    ],
    "movie": "",
@@ -415,13 +434,12 @@
    "interval_min": 20,
    "state": "before",
    "shot": "data/shots/ys-1230-sp.png",
-   "last_checked": "2026-12-15T16:55:22",
+   "last_checked": "2026-12-15T17:14:02",
    "last": {
-    "t": "2026-12-15T16:55:22",
-    "p": 0.549,
-    "note": "2026-12-30이(가) 아직 예매 달력에 없음",
-    "state": "before",
-    "sec": 14.3
+    "t": "2026-12-15T17:14:02",
+    "p": 0.462,
+    "state": "fail",
+    "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
    },
    "added": null,
    "via": null
@@ -778,6 +796,35 @@
     }
    ],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49492324435"
+  },
+  {
+   "t": "2026-12-15T17:14:02",
+   "checked": [
+    "ys-1228-sp",
+    "ys-1229-sp"
+   ],
+   "skipped": [
+    "kd-1225-sp",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp"
+   ],
+   "errors": [
+    {
+     "id": "ys-1224-sp",
+     "msg": "TimeoutException: Message: timeout: Timed out receiving message from renderer: 59.622\n  (Session info: chrome=158.0.8127.88)\nStacktrace:\n#0 0x573840c6308a <unknown>\n#1 0x573840456935 <unknown>\n#2 0x5738404466dd <unknow"
+    },
+    {
+     "id": "ys-1230-sp",
+     "msg": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    }
+   ],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49492324435"
   }
  ],
  "order": [
@@ -795,7 +842,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-15T17:07:25",
+ "updated": "2026-12-15T17:14:02",
  "_ids": [
   "kd-1225-sp",
   "kd-1224-sp",
