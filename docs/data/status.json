@@ -1582,6 +1582,13 @@
      "note": "2026-12-30이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 15.0
+    },
+    {
+     "t": "2026-12-16T06:43:19",
+     "p": 0.035,
+     "note": "2026-12-30이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 19.4
     }
    ],
    "movie": "",
@@ -1595,13 +1602,13 @@
    "interval_min": 60,
    "state": "before",
    "shot": "data/shots/ys-1230-sp.png",
-   "last_checked": "2026-12-16T05:43:42",
+   "last_checked": "2026-12-16T06:43:19",
    "last": {
-    "t": "2026-12-16T05:43:42",
-    "p": 0.011,
+    "t": "2026-12-16T06:43:19",
+    "p": 0.035,
     "note": "2026-12-30이(가) 아직 예매 달력에 없음",
     "state": "before",
-    "sec": 15.0
+    "sec": 19.4
    },
    "added": null,
    "via": null
@@ -5579,6 +5586,29 @@
    ],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49648307306"
+  },
+  {
+   "t": "2026-12-16T06:43:19",
+   "checked": [
+    "ys-1230-sp"
+   ],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1225-sp",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp"
+   ],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49648307306"
   }
  ],
  "order": [
@@ -5597,7 +5627,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-16T06:40:40",
+ "updated": "2026-12-16T06:43:19",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
