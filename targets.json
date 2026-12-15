@@ -1,4 +1,5 @@
 [
+  {"id": "wt-1229-sp-2i12", "movie": "", "theater": "월드타워", "region": "서울", "date": "2026-12-29", "special": true, "release_date": "", "added": "2026-12-15T19:21:34", "via": "issue #1"},
   {"id": "kd-1225-sp", "movie": "", "theater": "건대입구", "region": "서울", "date": "2026-12-25", "special": true, "release_date": "", "added": "2026-12-15T17:04:55", "via": "크리스마스 미리 등록"},
   {"id": "kd-1224-sp", "movie": "", "theater": "건대입구", "region": "서울", "date": "2026-12-24", "special": true, "release_date": "", "added": "2026-12-15T17:04:55", "via": "크리스마스 미리 등록"},
   {"id": "gp-1225-sp", "movie": "", "theater": "김포공항", "region": "서울", "date": "2026-12-25", "special": true, "release_date": "", "added": "2026-12-15T17:04:55", "via": "크리스마스 미리 등록"},
