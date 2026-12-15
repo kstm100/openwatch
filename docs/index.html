@@ -59,6 +59,10 @@ nav.top a.l:hover{color:var(--ink)}
 @keyframes blink{50%{opacity:.25}}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:end}@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}.shotbox{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6);max-height:420px;display:grid;place-items:center}.shotbox img{width:100%;height:auto;display:block}.shotbox p{color:#555;padding:24px;font-size:14px}.state{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:18px;padding:6px 12px;border-radius:6px;width:fit-content}.s-open{background:#123d27;color:var(--ok)}.s-before{background:#2a2a36;color:#d6d6de}.s-fail,.s-error{background:#3a2a0c;color:var(--warn)}.s-ended,.s-wait{background:#222;color:var(--mut)}
 .hero h1{font:800 clamp(40px,7vw,76px)/1.02 var(--f-d);max-width:14ch}
+.hero .peak{margin:0;font-size:18px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+.hero .peak::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none}
+.hero .peak.low::before{background:#4a4a5c}.hero .peak.done::before{background:var(--ok)}
+.dpeak{margin:0 0 4px;font-weight:700}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mut);font-size:15px}
 .hero .meta b{color:var(--ink)}
 .ribbon{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;max-width:760px;align-items:end;height:110px}
@@ -76,12 +80,13 @@ nav.top a.l:hover{color:var(--ink)}
     <div style="display:grid;gap:18px">
       <h1 id="h-title">오픈워치</h1>
       <div id="h-state"></div>
+      <p class="peak" id="h-peak"></p>
       <div class="meta" id="h-meta"></div>
       <div>
-        <div class="ribbon" id="h-ribbon" aria-label="앞으로 24시간 동안 시간대별 예측 점수"></div>
+        <div class="ribbon" id="h-ribbon" aria-label="앞으로 24시간 동안 시간대별 오픈 가능성"></div>
         <div class="rlab" id="h-rlab"></div>
       </div>
-      <div class="legend"><span><i style="background:var(--acc)"></i>점수 0.7 이상</span><span><i style="background:var(--warn)"></i>0.4 이상</span><span><i style="background:#4a4a5c"></i>그 밖</span></div>
+      <div class="legend"><span><i style="background:var(--acc)"></i>오픈 가능성 70% 이상</span><span><i style="background:var(--warn)"></i>40% 이상</span><span><i style="background:#4a4a5c"></i>그 밖</span><span>· LSTM 출력값을 %로 나타낸 것</span></div>
       <div class="act"><button class="btn pri" id="h-open">자세히 보기</button><button class="btn acc" id="h-add">＋ 감시 등록</button></div>
     </div>
     <div class="shotbox" id="h-shot"><p>가장 최근에 캡처한 시간표 패널이 여기에 나옵니다</p></div>
@@ -230,7 +235,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
     <li><b>확인 주기: 30초 → 약 10분</b><span>깃허브 예약 실행은 최소 5분 간격이고, 서버가 붐비면 늦어지거나 건너뜁니다(실제로 첫날 예약 실행이 한 번도 돌지 않아, 실행이 스스로 다음 실행을 잇는 방식으로 바꿨습니다). 그래서 논문의 가변 주기(30·120·600초)를 10·20·60분으로 바꿨고, 오픈 뒤 알아차리기까지 길게는 수십 분이 걸릴 수 있습니다. <em>오픈 직후 좋은 좌석을 잡는 용도로는 로컬 프로그램보다 느립니다.</em></span></li>
     <li><b>해외 서버에서 접속</b><span>깃허브 서버는 미국에 있습니다. 지금은 롯데시네마에 접속되지만, 사이트가 해외 접속이나 자동 접속을 막으면 모든 대상이 "확인 실패"가 됩니다.</span></li>
     <li><b>롯데시네마만 감시</b><span>로컬 프로그램은 CGV·메가박스를 사용자가 직접 연 화면을 캡처하는 반자동 방식으로 지원했지만, 서버에는 사용자의 화면이 없어 이 방식을 쓸 수 없습니다.</span></li>
-    <li><b>감시 등록에 깃허브 로그인 필요</b><span>공개 페이지에서 저장소에 바로 쓰면 비밀 토큰이 노출됩니다. 그래서 등록 버튼은 내용이 채워진 깃허브 이슈 창을 열고, 이슈가 만들어지면 Actions가 검사한 뒤 감시 목록 맨 앞에 넣습니다. 깃허브 계정이 없으면 이 기기에서 예측 점수만 볼 수 있습니다.</span></li>
+    <li><b>감시 등록에 깃허브 로그인 필요</b><span>공개 페이지에서 저장소에 바로 쓰면 비밀 토큰이 노출됩니다. 그래서 등록 버튼은 내용이 채워진 깃허브 이슈 창을 열고, 이슈가 만들어지면 Actions가 검사한 뒤 감시 목록 맨 앞에 넣습니다. 깃허브 계정이 없으면 이 기기에서 오픈 가능성 예측만 볼 수 있습니다.</span></li>
     <li><b>가벼운 모델만 사용</b><span>매 회차 새 서버에서 시작하므로 무거운 텐서플로와 MobileNetV2(논문에서 100%) 대신, numpy로 옮긴 소형 CNN 5개(처음 보는 날 정확도 96.4%)를 씁니다. 판정은 시간표 버튼 유무(HTML)를 함께 봐서 보완합니다.</span></li>
     <li><b>한 회차가 대상 수에 비례해 길어짐</b><span>매번 크롬을 새로 띄우고 클릭 사이에 2.5초씩 쉬어 대상 하나에 20~30초가 걸립니다. 그래서 동시에 감시하는 대상은 12개까지로 제한했습니다.</span></li>
     <li><b>결과가 저장소에 쌓임</b><span>회차마다 결과와 캡처를 커밋하므로 저장소 기록이 계속 늘어납니다. 캡처는 대상별 최신 한 장만 남기고, 저장소에 60일 동안 활동이 없으면 깃허브가 예약 실행을 멈춥니다.</span></li>
@@ -243,7 +248,7 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding-block:28px 48px;
 footer .wrap{display:grid;gap:8px}
 </style>
 <footer><div class="wrap">
-  <p><b style="color:var(--ink)">작동 방식.</b> 깃허브 Actions 실행 하나가 약 50분 동안 2분마다 깨어나, 확인할 차례가 된 대상만 롯데시네마 예매 페이지(robots.txt에서 허용된 페이지)를 열어 극장·날짜·스페셜관 탭을 고르고 시간표 패널만 캡처합니다. 시간표 버튼 유무(HTML)와 CNN 5개가 판정하고, 결과를 이 페이지가 읽습니다. 클릭 사이에 2.5초씩 쉬고, 예측 점수가 낮은 대상은 1시간에 한 번만 확인해 서버 부하를 줄입니다.</p>
+  <p><b style="color:var(--ink)">작동 방식.</b> 깃허브 Actions 실행 하나가 약 50분 동안 2분마다 깨어나, 확인할 차례가 된 대상만 롯데시네마 예매 페이지(robots.txt에서 허용된 페이지)를 열어 극장·날짜·스페셜관 탭을 고르고 시간표 패널만 캡처합니다. 시간표 버튼 유무(HTML)와 CNN 5개가 판정하고, 결과를 이 페이지가 읽습니다. 클릭 사이에 2.5초씩 쉬고, 오픈 가능성이 낮은 대상은 1시간에 한 번만 확인해 서버 부하를 줄입니다.</p>
   <p><b style="color:var(--ink)">알려진 제한.</b> 실행이 끝나면 다음 실행을 스스로 예약하고, 사슬이 끊기면 30분마다 도는 예비 실행이 다시 잇습니다. 그래도 깃허브 사정으로 늦어질 수 있어 30초 단위 감시는 하지 않습니다. 실시간 감시 등록은 깃허브 이슈로 받으므로 깃허브 로그인이 필요합니다. LSTM은 실제 오픈 기록이 아닌 가정으로 만든 기록 300건으로 학습했습니다. CNN은 롯데시네마 4개 극장 화면으로만 학습했습니다. 이 페이지는 예매를 대신하지 않으며, 예매는 롯데시네마에서 직접 합니다.</p>
   <p>소스: <a href="https://github.com/kstm100/openwatch" style="color:var(--acc2)">github.com/kstm100/openwatch</a> · 예시 오류 이미지는 직접 만든 가상 이미지입니다. · 글꼴: Pretendard (SIL OFL 1.1)</p>
 </div></footer>
@@ -272,7 +277,7 @@ form.f .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12
   <div class="dbody">
     <div class="facts" id="dFacts"></div>
     <div id="dLive"></div>
-    <div><p class="note">앞으로 72시간의 예측 점수 (가로선: 0.4, 0.7)</p><svg id="curve" role="img" aria-label="72시간 예측 점수 곡선"></svg></div>
+    <div><p class="dpeak" id="dPeak"></p><p class="note">앞으로 72시간의 오픈 가능성 (가로선: 40%, 70%)</p><svg id="curve" role="img" aria-label="72시간 오픈 가능성 곡선"></svg></div>
     <div class="tools" id="dActs"></div>
     <ul class="log" id="dLog"></ul>
   </div>
@@ -291,7 +296,7 @@ form.f .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12
       </div>
       <p class="err" id="fErr" role="alert"></p>
       <div class="tools"><button type="submit" class="btn acc" id="localOnly">이 기기에서 예측만</button><button type="button" class="btn sec" id="ghReg">깃허브로 실시간 감시 등록</button></div>
-      <p class="note">등록 버튼을 누르면 깃허브 이슈 작성 창이 새 탭으로 열립니다(깃허브 로그인 필요). 그대로 '이슈 만들기'를 누르면 자동으로 감시 목록 맨 앞에 들어가고, 몇 분 안에 첫 확인을 합니다. 깃허브 계정이 없으면 '이 기기에서 예측만'으로 예측 점수만 볼 수 있습니다.</p>
+      <p class="note">등록 버튼을 누르면 깃허브 이슈 작성 창이 새 탭으로 열립니다(깃허브 로그인 필요). 그대로 '이슈 만들기'를 누르면 자동으로 감시 목록 맨 앞에 들어가고, 몇 분 안에 첫 확인을 합니다. 깃허브 계정이 없으면 '이 기기에서 예측만'으로 오픈 가능성 예측만 볼 수 있습니다.</p>
     </form>
   </div>
 </dialog>
@@ -312,6 +317,7 @@ const fmtDate = s => { const d = parseYmd(s); return `${d.getMonth()+1}월 ${d.g
 const kstMs = s => Date.parse(s + "Z") - 9 * HOUR;
 const kstFmt = s => { const [d, t] = s.split("T"); const [, m, dd] = d.split("-"); return `${+m}/${+dd} ${t.slice(0, 5)}`; };
 const ago = s => { const m = Math.round((Date.now() - kstMs(s)) / 60000); return m < 1 ? "방금" : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간 ${m % 60}분 전` : `${Math.floor(m / 1440)}일 전`; };
+const pct = v => `${Math.round(v * 100)}%`;
 const bandColor = p => p >= 0.7 ? "var(--acc)" : p >= 0.4 ? "var(--warn)" : "#4a4a5c";
 const STATE = { open: "예매 오픈", before: "오픈 전", fail: "확인 실패", error: "오류 화면", ended: "상영일 지남", pending: "등록 대기", local: "예측만" };
 const STCOL = { open: "var(--ok)", before: "#8b8ba0", fail: "var(--warn)", error: "var(--warn)", ended: "#555", pending: "var(--acc2)", local: "#8b8ba0" };
@@ -330,6 +336,22 @@ const pick = k => { picked = k; try { k ? localStorage.setItem(PICK, k) : localS
 function nowHour() { const d = new Date(); d.setMinutes(0, 0, 0); return d; }
 const relOf = t => parseYmd(t.release_date || t.date);
 function scoreAt(t, at) { return lstm ? lstm(OpenModels.sequenceAt(at, relOf(t))) : 0; }
+// 앞으로 72시간 중 열릴 가능성이 가장 높은 때를 문장으로
+function peakMsg(t) {
+  if (!lstm) return { cls: "low", txt: "예측 모델을 불러오는 중" };
+  if (t.state === "open") return { cls: "done", txt: "예매가 이미 열렸어요" };
+  if (t.state === "ended") return { cls: "low", txt: "상영일이 지났어요" };
+  const h = nowHour(), end = parseYmd(t.date).getTime() + DAY;
+  let best = -1, at = null, first = null, fv = 0;
+  for (let k = 0; k < 72; k++) { const d = new Date(h.getTime() + k * HOUR); if (d.getTime() >= end) break; const v = scoreAt(t, d); if (v > best) { best = v; at = d; } if (!first && v >= 0.7) { first = d; fv = v; } }
+  if (!at) return { cls: "low", txt: "상영일이 지났어요" };
+  const now = scoreAt(t, h);
+  if (now >= 0.7) return { cls: "", txt: `지금 열릴 가능성이 높아요 (${pct(now)})` };
+  const fmtH = d => `${d.getMonth() + 1}/${d.getDate()}(${"일월화수목금토"[d.getDay()]}) ${pad(d.getHours())}시쯤`, when = fmtH(at);
+  if (first) return { cls: "", txt: `${fmtH(first)}부터 열릴 가능성이 높아요 (${pct(fv)})` };
+  if (best >= 0.4) return { cls: "", txt: `${when} 열릴 가능성이 가장 높아요 (${pct(best)})` };
+  return { cls: "low", txt: `앞으로 3일 안에는 열릴 가능성이 낮아요 (가장 높을 때 ${when} ${pct(best)})` };
+}
 const tabName = t => t.special ? "스페셜관" : "전체";
 const liveTitle = t => (t.movie ? t.movie + " · " : "") + `${t.theater} ${tabName(t)}`;
 const sameShow = (a, b) => a.theater === b.theater && a.date === b.date && !!a.special === !!b.special;
@@ -361,17 +383,18 @@ function heroItem() {
 function renderHero() {
   const t = heroItem();
   $("#h-tag").textContent = status && status.updated ? `실시간 감시 · 마지막 확인 ${kstFmt(status.updated)} (${ago(status.updated)})` : "실시간 감시";
-  if (!t) { $("#h-title").textContent = "감시할 상영을 등록해 보세요"; $("#h-state").innerHTML = ""; $("#h-meta").innerHTML = ""; $("#h-open").hidden = true; return; }
+  if (!t) { $("#h-title").textContent = "감시할 상영을 등록해 보세요"; $("#h-state").innerHTML = ""; $("#h-meta").innerHTML = ""; $("#h-peak").textContent = ""; $("#h-open").hidden = true; return; }
   $("#h-open").hidden = false; $("#h-open").dataset.k = key(t);
   $("#h-title").textContent = liveTitle(t);
   const st = t.state || "wait";
   $("#h-state").innerHTML = `<span class="state s-${st === "pending" || st === "local" ? "wait" : st}">${t.mine ? "내 등록 · " : ""}${STATE[st] || "첫 확인 대기"}</span>`;
   const dleft = Math.round((parseYmd(t.date) - today0()) / DAY), p = scoreAt(t, nowHour());
-  $("#h-meta").innerHTML = `<span><b>${esc(fmtDate(t.date))}</b> 상영</span><span>상영일까지 ${dleft}일</span><span>예측 점수 <b>${p.toFixed(2)}</b></span>` +
+  const pk = peakMsg(t); $("#h-peak").className = "peak " + pk.cls; $("#h-peak").textContent = pk.txt;
+  $("#h-meta").innerHTML = `<span><b>${esc(fmtDate(t.date))}</b> 상영</span><span>상영일까지 ${dleft}일</span><span>지금 오픈 가능성 <b>${pct(p)}</b></span>` +
     (t.last_checked ? `<span>마지막 확인 <b>${kstFmt(t.last_checked)}</b> (${ago(t.last_checked)})</span>` : "") + (t.opened_at ? `<span style="color:var(--ok)">오픈 확인 ${kstFmt(t.opened_at)}</span>` : "");
   const h = nowHour(), ps = [];
   for (let k = 0; k < 24; k++) ps.push(scoreAt(t, new Date(h.getTime() + k * HOUR)));
-  $("#h-ribbon").innerHTML = ps.map((v, k) => `<div class="${k ? "" : "now"}" style="height:${Math.max(4, v * 100)}%;background:${bandColor(v)}" title="${pad((h.getHours() + k) % 24)}시 점수 ${v.toFixed(2)}"></div>`).join("");
+  $("#h-ribbon").innerHTML = ps.map((v, k) => `<div class="${k ? "" : "now"}" style="height:${Math.max(4, v * 100)}%;background:${bandColor(v)}" title="${pad((h.getHours() + k) % 24)}시 오픈 가능성 ${pct(v)}"></div>`).join("");
   $("#h-rlab").innerHTML = ps.map((v, k) => `<span>${k % 3 ? "" : k ? pad((h.getHours() + k) % 24) : "지금"}</span>`).join("");
   $("#h-shot").innerHTML = t.shot ? `<img src="${esc(t.shot)}?v=${encodeURIComponent(t.last_checked || "")}" alt="${esc(liveTitle(t))} 시간표 캡처">`
     : `<p>${st === "pending" ? "등록을 마치면 몇 분 안에 첫 캡처가 여기에 나옵니다. 깃허브 이슈 창에서 '이슈 만들기'를 눌렀는지 확인하세요." : st === "local" ? "이 기기에서 예측만 하는 상영입니다. 실제 캡처를 보려면 깃허브로 등록하세요." : t.last && t.last.note ? esc(t.last.note) : "아직 캡처가 없습니다"}</p>`;
@@ -400,13 +423,13 @@ function renderAll() { renderHero(); renderLive(); }
 
 // ── 상세 창
 function curve(svg, ps) {
-  const W = svg.clientWidth || 600, H = svg.clientHeight || 170, pl = 30, pb = 22;
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 170, pl = 38, pb = 22;
   const x = k => pl + (W - pl - 6) * k / (ps.length - 1), y = v => 6 + (H - pb - 6) * (1 - v);
   const h0 = nowHour();
   let s = [0.4, 0.7].map(v => `<line x1="${pl}" x2="${W - 6}" y1="${y(v)}" y2="${y(v)}" stroke="${v > .5 ? "#ff5a4e" : "#ffbf3c"}" stroke-dasharray="4 4" opacity=".6"/>`).join("");
   s += `<line x1="${pl}" x2="${W-6}" y1="${y(0)}" y2="${y(0)}" stroke="#444"/>`;
   for (let k = 0; k < ps.length; k += 12) { const d = new Date(h0.getTime() + k * HOUR); s += `<text x="${x(k)}" y="${H - 6}" fill="#a3a3b2" font-size="11" text-anchor="middle">${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}시</text>`; }
-  [0, .5, 1].forEach(v => s += `<text x="${pl - 6}" y="${y(v) + 4}" fill="#a3a3b2" font-size="11" text-anchor="end">${v}</text>`);
+  [0, .5, 1].forEach(v => s += `<text x="${pl - 6}" y="${y(v) + 4}" fill="#a3a3b2" font-size="11" text-anchor="end">${v * 100}%</text>`);
   s += `<polyline fill="none" stroke="#f3f3f6" stroke-width="2" points="${ps.map((v, k) => `${x(k)},${y(v)}`).join(" ")}"/>`;
   svg.innerHTML = s;
 }
@@ -422,8 +445,9 @@ function openDetail(k) {
   $("#dTitle").textContent = liveTitle(t);
   $("#dSub").textContent = `${fmtDate(t.date)} 상영 · ${t.release_date ? "개봉 " + fmtDate(t.release_date) : "개봉일 미입력(상영일로 예측)"}${t.mine ? " · 내가 등록" : ""}`;
   const p = scoreAt(t, nowHour());
+  $("#dPeak").textContent = peakMsg(t).txt;
   $("#dFacts").innerHTML = `<div><span class="note">현재 상태</span><b style="color:${STCOL[st] || "inherit"}">${STATE[st] || "첫 확인 대기"}</b></div>
-    <div><span class="note">예측 점수</span><b>${p.toFixed(2)}</b></div>
+    <div><span class="note">지금 오픈 가능성</span><b>${pct(p)}</b></div>
     <div><span class="note">확인 주기</span><b>${st === "open" ? "감시 종료" : t.interval_min ? t.interval_min + "분" : "—"}</b></div>
     <div><span class="note">마지막 확인</span><b>${t.last_checked ? kstFmt(t.last_checked) : "—"}</b></div>`;
   const last = t.last || {}, cnn = last.cnn, hist = (t.history || []).slice(-60);
