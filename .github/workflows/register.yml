@@ -1,0 +1,49 @@
+name: register
+
+# 웹페이지의 '실시간 감시 등록' 버튼이 만든 이슈를 받아 targets.json 맨 앞에 넣는다.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: register
+  cancel-in-progress: false
+
+jobs:
+  register:
+    if: startsWith(github.event.issue.title, '[감시 등록]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - id: reg
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: python watcher/register.py
+      - name: 저장
+        if: steps.reg.outputs.ok == '1'
+        run: |
+          git config user.name "openwatch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add targets.json
+          git commit -m "감시 등록: 이슈 #${{ github.event.issue.number }}"
+          for i in 1 2 3 4; do git pull --rebase -X theirs && git push && break; sleep 5; done
+      - name: 답글 달고 닫기
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MSG: ${{ steps.reg.outputs.message }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "${MSG:-등록 처리 중 오류가 났습니다. Actions 기록을 확인해 주세요.}"
+          gh issue close ${{ github.event.issue.number }}
+      - name: 감시 깨우기
+        if: steps.reg.outputs.ok == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run watch.yml --ref main

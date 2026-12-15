@@ -8,6 +8,7 @@
 """
 import json
 import os
+import subprocess
 import sys
 import time
 import traceback
@@ -73,7 +74,7 @@ def main(force=False):
     for tg in targets:
         tid = tg["id"]
         st = status["targets"].setdefault(tid, {"history": []})
-        st.update({k: tg.get(k) for k in ("movie", "theater", "region", "date", "special", "release_date")})
+        st.update({k: tg.get(k) for k in ("movie", "theater", "region", "date", "special", "release_date", "added", "via")})
         show = datetime.fromisoformat(tg["date"])
         release = datetime.fromisoformat(tg.get("release_date") or tg["date"])
         dleft = (show.date() - now.date()).days
@@ -139,10 +140,48 @@ def main(force=False):
     ids = {t["id"] for t in targets}
     status["targets"] = {k: v for k, v in status["targets"].items() if k in ids}
     status["order"] = [t["id"] for t in targets]
+    if not run["checked"] and not run["errors"]:
+        # 확인한 대상이 없으면 10분에 한 번만 '살아 있음' 시각을 남긴다 (커밋 수를 줄이려고)
+        last = status.get("updated")
+        if last and now - datetime.fromisoformat(last) < timedelta(minutes=10) and status.get("_ids") == status["order"]:
+            return
+    else:
+        status["runs"] = (status.get("runs", []) + [run])[-200:]
+    status["_ids"] = status["order"]
     status["updated"] = now.isoformat(timespec="seconds")
-    status["runs"] = (status.get("runs", []) + [run])[-200:]
     STATUS.write_text(json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def git(*args):
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+
+
+def save_results(msg):
+    git("add", "docs/data")
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return
+    git("commit", "-q", "-m", msg)
+    for _ in range(4):
+        if git("pull", "-q", "--rebase", "-X", "theirs").returncode == 0 and git("push", "-q").returncode == 0:
+            return
+        time.sleep(5)
+
+
+def loop(minutes, tick=120):
+    """minutes 동안 tick초마다 깨어나 확인할 차례가 된 대상만 확인하고 결과를 바로 올린다.
+    새로 등록된 대상은 확인 기록이 없으므로 다음 tick(최대 2분)에 바로 확인된다."""
+    end = time.time() + minutes * 60
+    first = True
+    while time.time() < end - tick:
+        git("pull", "-q", "--rebase", "-X", "theirs")
+        main(force=first and os.getenv("FORCE") == "1")
+        first = False
+        save_results(f"감시 결과 {now_kst():%m/%d %H:%M}")
+        time.sleep(tick)
+
+
 if __name__ == "__main__":
-    main(force="--force" in sys.argv or os.getenv("FORCE") == "1")
+    if "--loop" in sys.argv:
+        loop(int(sys.argv[sys.argv.index("--loop") + 1]))
+    else:
+        main(force="--force" in sys.argv or os.getenv("FORCE") == "1")

@@ -44,8 +44,7 @@ nav.top a.l:hover{color:var(--ink)}
 <nav class="top"><div class="wrap">
   <a class="logo" href="#home">OPEN<span>WATCH</span></a>
   <ul>
-    <li><a class="l" href="#live">실시간 감시</a></li>
-    <li><a class="l" href="#mine">내 관심 상영</a></li>
+    <li><a class="l" href="#live">감시 목록</a></li>
     <li><a class="l" href="#screen">화면 판정</a></li>
     <li><a class="l" href="#sim">시뮬레이터</a></li>
     <li><a class="l" href="#paper">논문</a></li>
@@ -83,7 +82,7 @@ nav.top a.l:hover{color:var(--ink)}
         <div class="rlab" id="h-rlab"></div>
       </div>
       <div class="legend"><span><i style="background:var(--acc)"></i>점수 0.7 이상</span><span><i style="background:var(--warn)"></i>0.4 이상</span><span><i style="background:#4a4a5c"></i>그 밖</span></div>
-      <div class="act"><button class="btn pri" id="h-open">감시 기록 보기</button><a class="btn sec" href="#mine">＋ 관심 상영 추가</a></div>
+      <div class="act"><button class="btn pri" id="h-open">자세히 보기</button><button class="btn acc" id="h-add">＋ 감시 등록</button></div>
     </div>
     <div class="shotbox" id="h-shot"><p>가장 최근에 캡처한 시간표 패널이 여기에 나옵니다</p></div>
   </div>
@@ -111,18 +110,10 @@ section.row{padding-block:28px}
 </style>
 <style>.runs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.runs a,.runs span{font-size:12px;padding:3px 7px;border-radius:4px;background:var(--bg2);border:1px solid var(--line);color:var(--mut);text-decoration:none}.runs .bad{color:var(--warn);border-color:#5a4512}.howto{display:grid;gap:8px;font-size:15px;color:var(--mut)}.howto code{background:var(--bg2);padding:1px 6px;border-radius:4px;color:var(--ink)}</style>
 <section class="row" id="live"><div class="wrap">
-  <div class="rowhead"><h2>실시간 감시</h2><span class="note" id="liveNote">깃허브 Actions가 약 10분마다 롯데시네마 예매 페이지를 실제로 확인합니다</span></div>
+  <div class="rowhead"><h2>감시 목록</h2><span class="note" id="liveNote">깃허브 Actions가 롯데시네마 예매 페이지를 실제로 확인합니다 · 내가 등록한 상영이 맨 앞에 옵니다</span></div>
   <div class="rail" id="liveRail"></div>
-  <p class="note">최근 실행 회차 (눌러서 실행 기록 보기)</p>
+  <p class="note">최근 확인 회차 (눌러서 깃허브 실행 기록 보기)</p>
   <div class="runs" id="runs"></div>
-</div></section>
-<section class="row" id="mine"><div class="wrap">
-  <div class="rowhead">
-    <h2>내 관심 상영</h2>
-    <div class="tools"><button id="sortBtn">점수 높은 순</button></div>
-  </div>
-  <p class="note">보고 싶은 상영을 넣으면 LSTM이 시간대별 예측 점수와 확인 간격을 계산합니다. 이 목록은 이 브라우저에만 저장됩니다. 실시간 감시에 넣으려면 상세 창의 'targets.json에 넣기'를 쓰세요.</p>
-  <div class="rail" id="rail"></div>
 </div></section>
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -234,12 +225,12 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
   <h3 style="font:800 24px/1.2 var(--f-d);margin-top:36px">깃허브로 옮기며 생긴 한계</h3>
   <p class="mut" style="margin-top:6px;max-width:70ch">내 컴퓨터에서 돌던 프로그램을 깃허브 서버로 옮기면서, 누구나 볼 수 있고 컴퓨터를 꺼도 돌아가게 된 대신 아래를 포기하거나 바꿨습니다.</p>
   <ul class="lims">
-    <li><b>확인 주기: 30초 → 약 10분</b><span>깃허브 예약 실행은 최소 5분 간격이고, 서버가 붐비면 늦어지거나 건너뜁니다. 그래서 논문의 가변 주기(30·120·600초)를 10·20·60분으로 바꿨고, 오픈 뒤 알아차리기까지 길게는 수십 분이 걸릴 수 있습니다. <em>오픈 직후 좋은 좌석을 잡는 용도로는 로컬 프로그램보다 느립니다.</em></span></li>
+    <li><b>확인 주기: 30초 → 약 10분</b><span>깃허브 예약 실행은 최소 5분 간격이고, 서버가 붐비면 늦어지거나 건너뜁니다(실제로 첫날 예약 실행이 한 번도 돌지 않아, 실행이 스스로 다음 실행을 잇는 방식으로 바꿨습니다). 그래서 논문의 가변 주기(30·120·600초)를 10·20·60분으로 바꿨고, 오픈 뒤 알아차리기까지 길게는 수십 분이 걸릴 수 있습니다. <em>오픈 직후 좋은 좌석을 잡는 용도로는 로컬 프로그램보다 느립니다.</em></span></li>
     <li><b>해외 서버에서 접속</b><span>깃허브 서버는 미국에 있습니다. 지금은 롯데시네마에 접속되지만, 사이트가 해외 접속이나 자동 접속을 막으면 모든 대상이 "확인 실패"가 됩니다.</span></li>
     <li><b>롯데시네마만 감시</b><span>로컬 프로그램은 CGV·메가박스를 사용자가 직접 연 화면을 캡처하는 반자동 방식으로 지원했지만, 서버에는 사용자의 화면이 없어 이 방식을 쓸 수 없습니다.</span></li>
-    <li><b>감시 대상은 저장소 주인만 추가</b><span>로컬 대시보드에서는 바로 추가했지만, 공개 페이지에서 저장소에 쓰려면 비밀 토큰이 노출됩니다. 방문자는 볼 수만 있고, 추가는 targets.json을 고쳐야 합니다.</span></li>
+    <li><b>감시 등록에 깃허브 로그인 필요</b><span>공개 페이지에서 저장소에 바로 쓰면 비밀 토큰이 노출됩니다. 그래서 등록 버튼은 내용이 채워진 깃허브 이슈 창을 열고, 이슈가 만들어지면 Actions가 검사한 뒤 감시 목록 맨 앞에 넣습니다. 깃허브 계정이 없으면 이 기기에서 예측 점수만 볼 수 있습니다.</span></li>
     <li><b>가벼운 모델만 사용</b><span>매 회차 새 서버에서 시작하므로 무거운 텐서플로와 MobileNetV2(논문에서 100%) 대신, numpy로 옮긴 소형 CNN 5개(처음 보는 날 정확도 96.4%)를 씁니다. 판정은 시간표 버튼 유무(HTML)를 함께 봐서 보완합니다.</span></li>
-    <li><b>한 회차가 대상 수에 비례해 길어짐</b><span>매번 크롬을 새로 띄우고 클릭 사이에 2.5초씩 쉬어 대상 하나에 20~30초가 걸립니다. 대상을 많이 넣으면 한 회차가 10분을 넘겨 다음 회차와 겹칠 수 있습니다.</span></li>
+    <li><b>한 회차가 대상 수에 비례해 길어짐</b><span>매번 크롬을 새로 띄우고 클릭 사이에 2.5초씩 쉬어 대상 하나에 20~30초가 걸립니다. 그래서 동시에 감시하는 대상은 12개까지로 제한했습니다.</span></li>
     <li><b>결과가 저장소에 쌓임</b><span>회차마다 결과와 캡처를 커밋하므로 저장소 기록이 계속 늘어납니다. 캡처는 대상별 최신 한 장만 남기고, 저장소에 60일 동안 활동이 없으면 깃허브가 예약 실행을 멈춥니다.</span></li>
     <li><b>알림은 디스코드만</b><span>알림 주소는 깃허브 비밀 설정(Secrets)에 넣어야 하고, 텔레그램 알림은 옮기지 않았습니다.</span></li>
   </ul>
@@ -250,8 +241,8 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding-block:28px 48px;
 footer .wrap{display:grid;gap:8px}
 </style>
 <footer><div class="wrap">
-  <p><b style="color:var(--ink)">작동 방식.</b> 깃허브 Actions가 약 10분마다 롯데시네마 예매 페이지(robots.txt에서 허용된 페이지)를 열어 극장·날짜·스페셜관 탭을 고르고 시간표 패널만 캡처합니다. 시간표 버튼 유무(HTML)와 CNN 5개가 판정하고, 결과를 이 페이지가 읽습니다. 클릭 사이에 2.5초씩 쉬고, 예측 점수가 낮은 대상은 1시간에 한 번만 확인해 서버 부하를 줄입니다.</p>
-  <p><b style="color:var(--ink)">알려진 제한.</b> 깃허브 예약 실행은 늦어지거나 건너뛰어질 수 있어 30초 단위 감시는 하지 않습니다. LSTM은 실제 오픈 기록이 아닌 가정으로 만든 기록 300건으로 학습했습니다. CNN은 롯데시네마 4개 극장 화면으로만 학습했습니다. 이 페이지는 예매를 대신하지 않으며, 예매는 롯데시네마에서 직접 합니다.</p>
+  <p><b style="color:var(--ink)">작동 방식.</b> 깃허브 Actions 실행 하나가 약 50분 동안 2분마다 깨어나, 확인할 차례가 된 대상만 롯데시네마 예매 페이지(robots.txt에서 허용된 페이지)를 열어 극장·날짜·스페셜관 탭을 고르고 시간표 패널만 캡처합니다. 시간표 버튼 유무(HTML)와 CNN 5개가 판정하고, 결과를 이 페이지가 읽습니다. 클릭 사이에 2.5초씩 쉬고, 예측 점수가 낮은 대상은 1시간에 한 번만 확인해 서버 부하를 줄입니다.</p>
+  <p><b style="color:var(--ink)">알려진 제한.</b> 실행이 끝나면 다음 실행을 스스로 예약하고, 사슬이 끊기면 30분마다 도는 예비 실행이 다시 잇습니다. 그래도 깃허브 사정으로 늦어질 수 있어 30초 단위 감시는 하지 않습니다. 실시간 감시 등록은 깃허브 이슈로 받으므로 깃허브 로그인이 필요합니다. LSTM은 실제 오픈 기록이 아닌 가정으로 만든 기록 300건으로 학습했습니다. CNN은 롯데시네마 4개 극장 화면으로만 학습했습니다. 이 페이지는 예매를 대신하지 않으며, 예매는 롯데시네마에서 직접 합니다.</p>
   <p>소스: <a href="https://github.com/kstm100/openwatch" style="color:var(--acc2)">github.com/kstm100/openwatch</a> · 예시 오류 이미지는 직접 만든 가상 이미지입니다. · 글꼴: Pretendard (SIL OFL 1.1)</p>
 </div></footer>
 <style>
@@ -280,26 +271,25 @@ form.f .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12
     <div class="facts" id="dFacts"></div>
     <div id="dLive"></div>
     <div><p class="note">앞으로 72시간의 예측 점수 (가로선: 0.4, 0.7)</p><svg id="curve" role="img" aria-label="72시간 예측 점수 곡선"></svg></div>
-    <div id="dMine"><p class="note" style="margin-bottom:8px">직접 확인한 결과를 기록하세요</p>
-      <div class="tools"><button data-rec="before">오픈 전</button><button data-rec="open">오픈됨</button><button data-rec="error">오류 화면</button><button id="undoRec">마지막 기록 취소</button><button id="copyT">targets.json에 넣기</button><button id="delBtn" style="margin-left:auto;color:var(--err)">삭제</button></div>
-      <p class="note" id="copyMsg" style="margin-top:8px"></p></div>
+    <div class="tools" id="dActs"></div>
     <ul class="log" id="dLog"></ul>
   </div>
 </dialog>
-<dialog id="addDlg"><div class="dhead"><h3>관심 상영 추가</h3><p class="mut">보고 싶은 상영을 넣으면 예매가 열릴 시간대를 계산합니다</p><button class="x" data-close aria-label="닫기">×</button></div>
+<dialog id="addDlg"><div class="dhead"><h3>실시간 감시 등록</h3><p class="mut">극장과 상영일만 고르면 됩니다. 영화 제목은 몰라도 됩니다</p><button class="x" data-close aria-label="닫기">×</button></div>
   <div class="dbody">
     <form class="f" id="addForm" novalidate>
-      <label>영화 제목<input id="fMovie" maxlength="40" placeholder="예: 은하 정거장" autocomplete="off"></label>
       <div class="g2">
-        <label>극장<select id="fTheater"><option>월드타워</option><option>건대입구</option><option>용산</option><option>김포공항</option><option>그 밖의 극장</option></select></label>
-        <label>특별관<select id="fHall"><option>수퍼플렉스</option><option>샤롯데</option><option>4DX</option><option>수퍼 4D</option><option>일반관</option></select></label>
+        <label>극장 (롯데시네마)<select id="fTheater"><option>월드타워</option><option>용산</option><option>건대입구</option><option>김포공항</option><option>노원</option><option>가산디지털</option></select></label>
+        <label>볼 탭<select id="fTab"><option value="1">스페셜관 (수퍼플렉스·샤롯데·4DX 등)</option><option value="0">전체</option></select></label>
       </div>
+      <label>보려는 상영일<input type="date" id="fDate"></label>
       <div class="g2">
-        <label>보려는 상영일<input type="date" id="fDate"></label>
-        <label>영화 개봉일<input type="date" id="fRelease"></label>
+        <label>영화 제목 (선택)<input id="fMovie" maxlength="40" placeholder="비워 둬도 됩니다" autocomplete="off"></label>
+        <label>영화 개봉일 (선택, 예측에 사용)<input type="date" id="fRelease"></label>
       </div>
       <p class="err" id="fErr" role="alert"></p>
-      <div class="tools"><button type="submit" class="btn acc">등록</button><button type="button" class="btn sec" data-close>취소</button></div>
+      <div class="tools"><button type="submit" class="btn acc">깃허브로 실시간 감시 등록</button><button type="button" class="btn sec" id="localOnly">이 기기에서 예측만</button></div>
+      <p class="note">등록 버튼을 누르면 깃허브 이슈 작성 창이 새 탭으로 열립니다(깃허브 로그인 필요). 그대로 '이슈 만들기'를 누르면 자동으로 감시 목록 맨 앞에 들어가고, 몇 분 안에 첫 확인을 합니다. 깃허브 계정이 없으면 '이 기기에서 예측만'으로 예측 점수만 볼 수 있습니다.</p>
     </form>
   </div>
 </dialog>
@@ -309,100 +299,96 @@ form.f .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEY = "openwatch.mine.v1", REPO = "https://github.com/kstm100/openwatch";
+const KEY = "openwatch.mine.v2", REPO = "https://github.com/kstm100/openwatch";
 const DAY = 86400000, HOUR = 3600000;
 const pad = n => String(n).padStart(2, "0");
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parseYmd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
 const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
 const fmtDate = s => { const d = parseYmd(s); return `${d.getMonth()+1}월 ${d.getDate()}일(${"일월화수목금토"[d.getDay()]})`; };
-const fmtTime = t => { const d = new Date(t); return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 // status.json 시각은 한국 시간(시간대 표시 없음)
 const kstMs = s => Date.parse(s + "Z") - 9 * HOUR;
 const kstFmt = s => { const [d, t] = s.split("T"); const [, m, dd] = d.split("-"); return `${+m}/${+dd} ${t.slice(0, 5)}`; };
 const ago = s => { const m = Math.round((Date.now() - kstMs(s)) / 60000); return m < 1 ? "방금" : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간 ${m % 60}분 전` : `${Math.floor(m / 1440)}일 전`; };
-const interval = p => p >= 0.7 ? 30 : p >= 0.4 ? 120 : 600;
 const bandColor = p => p >= 0.7 ? "var(--acc)" : p >= 0.4 ? "var(--warn)" : "#4a4a5c";
-const STATE = { open: "예매 오픈", before: "오픈 전", fail: "확인 실패", error: "오류 화면", ended: "상영일 지남" };
-const STCOL = { open: "var(--ok)", before: "#8b8ba0", fail: "var(--warn)", error: "var(--warn)", ended: "#555" };
-const MSTATUS = { before: "오픈 전", open: "오픈됨", error: "오류 화면" };
+const STATE = { open: "예매 오픈", before: "오픈 전", fail: "확인 실패", error: "오류 화면", ended: "상영일 지남", pending: "등록 대기", local: "예측만" };
+const STCOL = { open: "var(--ok)", before: "#8b8ba0", fail: "var(--warn)", error: "var(--warn)", ended: "#555", pending: "var(--acc2)", local: "#8b8ba0" };
 const ARTS = [["#7b1e2b","#1b0b1e"],["#0f4c5c","#0b1220"],["#5b3d0a","#1d0f05"],["#284b1f","#0b150c"],["#3a2a66","#120d22"],["#6a2d12","#1a0c08"]];
-const b64 = null;
 
+// 내가 등록한 상영: {id, theater, special, date, movie, release_date, added(ms), local}
 let mine = [];
 try { const raw = localStorage.getItem(KEY); mine = raw ? JSON.parse(raw) : []; if (!Array.isArray(mine)) mine = []; } catch (e) { mine = []; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) {} };
-let status = null, lstm = null, current = null, sortByScore = true;
+let status = null, lstm = null;
 
 function nowHour() { const d = new Date(); d.setMinutes(0, 0, 0); return d; }
-const relOf = t => parseYmd(t.release_date || t.release || t.date);
+const relOf = t => parseYmd(t.release_date || t.date);
 function scoreAt(t, at) { return lstm ? lstm(OpenModels.sequenceAt(at, relOf(t))) : 0; }
-const liveTitle = t => (t.movie ? t.movie + " · " : "") + `${t.theater} ${t.special ? "스페셜관" : "전체"}`;
-const liveList = () => status ? (status.order || Object.keys(status.targets)).map(id => ({ id, ...status.targets[id] })).filter(t => t.theater) : [];
+const tabName = t => t.special ? "스페셜관" : "전체";
+const liveTitle = t => (t.movie ? t.movie + " · " : "") + `${t.theater} ${tabName(t)}`;
+const sameShow = (a, b) => a.theater === b.theater && a.date === b.date && !!a.special === !!b.special;
+const liveMap = () => (status && status.targets) || {};
 
-// ── 맨 위
-function renderHero() {
-  const list = liveList();
-  if (!status) return;
+// 목록: 내가 등록한 것(최근 등록 순) → 나머지 감시 대상(최근 추가 순)
+function items() {
+  const L = liveMap(), used = new Set(), out = [];
+  for (const m of mine.slice().sort((a, b) => b.added - a.added)) {
+    const id = L[m.id] ? m.id : Object.keys(L).find(k => sameShow(L[k], m));
+    if (id && !m.local) { used.add(id); out.push({ ...L[id], id, mineId: m.id, mine: true }); }
+    else out.push({ ...m, mineId: m.id, mine: true, state: m.local ? "local" : "pending" });
+  }
+  const order = (status && status.order) || Object.keys(L);
+  const rest = order.filter(id => !used.has(id) && L[id] && L[id].theater).map(id => ({ ...L[id], id }));
+  rest.sort((a, b) => (b.added || "").localeCompare(a.added || "") || order.indexOf(a.id) - order.indexOf(b.id));
+  return out.concat(rest);
+}
+
+// ── 맨 위: 내가 가장 최근에 등록한 상영 → 없으면 오늘 새로 열린 것 → 아직 안 열린 것
+function heroItem() {
+  const list = items();
+  if (list.length && list[0].mine) return list[0];
   const fresh = t => t.opened_at && Date.now() - kstMs(t.opened_at) < DAY;
   const rank = t => t.state === "ended" ? -1 : fresh(t) ? 3 : t.state === "open" ? 0.5 : 1 + (t.p || 0) + Math.max(0, 1 - (t.dleft || 0) / 30);
-  const t = list.slice().sort((a, b) => rank(b) - rank(a))[0];
-  if (!t) { $("#h-title").textContent = "감시 대상이 없습니다"; return; }
-  $("#h-open").dataset.id = t.id;
-  $("#h-tag").textContent = status.updated ? `실시간 감시 · 마지막 실행 ${kstFmt(status.updated)} (${ago(status.updated)})` : "실시간 감시";
+  return list.slice().sort((a, b) => rank(b) - rank(a))[0];
+}
+function renderHero() {
+  const t = heroItem();
+  $("#h-tag").textContent = status && status.updated ? `실시간 감시 · 마지막 확인 ${kstFmt(status.updated)} (${ago(status.updated)})` : "실시간 감시";
+  if (!t) { $("#h-title").textContent = "감시할 상영을 등록해 보세요"; $("#h-state").innerHTML = ""; $("#h-meta").innerHTML = ""; $("#h-open").hidden = true; return; }
+  $("#h-open").hidden = false; $("#h-open").dataset.k = key(t);
   $("#h-title").textContent = liveTitle(t);
   const st = t.state || "wait";
-  $("#h-state").innerHTML = `<span class="state s-${st}">${STATE[st] || "첫 확인 대기"}</span>`;
-  $("#h-meta").innerHTML = `<span><b>${esc(fmtDate(t.date))}</b> 상영</span><span>상영일까지 ${t.dleft}일</span><span>예측 점수 <b>${(t.p ?? 0).toFixed(2)}</b></span>` +
-    (t.last_checked ? `<span>마지막 확인 <b>${kstFmt(t.last_checked)}</b></span>` : "") + (t.opened_at ? `<span style="color:var(--ok)">오픈 확인 ${kstFmt(t.opened_at)}</span>` : "");
+  $("#h-state").innerHTML = `<span class="state s-${st === "pending" || st === "local" ? "wait" : st}">${t.mine ? "내 등록 · " : ""}${STATE[st] || "첫 확인 대기"}</span>`;
+  const dleft = Math.round((parseYmd(t.date) - today0()) / DAY), p = scoreAt(t, nowHour());
+  $("#h-meta").innerHTML = `<span><b>${esc(fmtDate(t.date))}</b> 상영</span><span>상영일까지 ${dleft}일</span><span>예측 점수 <b>${p.toFixed(2)}</b></span>` +
+    (t.last_checked ? `<span>마지막 확인 <b>${kstFmt(t.last_checked)}</b> (${ago(t.last_checked)})</span>` : "") + (t.opened_at ? `<span style="color:var(--ok)">오픈 확인 ${kstFmt(t.opened_at)}</span>` : "");
   const h = nowHour(), ps = [];
   for (let k = 0; k < 24; k++) ps.push(scoreAt(t, new Date(h.getTime() + k * HOUR)));
   $("#h-ribbon").innerHTML = ps.map((v, k) => `<div class="${k ? "" : "now"}" style="height:${Math.max(4, v * 100)}%;background:${bandColor(v)}" title="${pad((h.getHours() + k) % 24)}시 점수 ${v.toFixed(2)}"></div>`).join("");
   $("#h-rlab").innerHTML = ps.map((v, k) => `<span>${k % 3 ? "" : k ? pad((h.getHours() + k) % 24) : "지금"}</span>`).join("");
-  $("#h-shot").innerHTML = t.shot ? `<img src="${esc(t.shot)}?v=${encodeURIComponent(t.last_checked || "")}" alt="${esc(liveTitle(t))} 시간표 패널 캡처">` : `<p>${t.last && t.last.note ? esc(t.last.note) : "아직 캡처가 없습니다"}</p>`;
+  $("#h-shot").innerHTML = t.shot ? `<img src="${esc(t.shot)}?v=${encodeURIComponent(t.last_checked || "")}" alt="${esc(liveTitle(t))} 시간표 캡처">`
+    : `<p>${st === "pending" ? "등록을 마치면 몇 분 안에 첫 캡처가 여기에 나옵니다. 깃허브 이슈 창에서 '이슈 만들기'를 눌렀는지 확인하세요." : st === "local" ? "이 기기에서 예측만 하는 상영입니다. 실제 캡처를 보려면 깃허브로 등록하세요." : t.last && t.last.note ? esc(t.last.note) : "아직 캡처가 없습니다"}</p>`;
 }
+const key = t => t.mine ? "m:" + t.mineId : "l:" + t.id;
 
 function renderLive() {
-  const list = liveList();
-  if (!status) return;
-  $("#liveRail").innerHTML = list.map((t, i) => {
-    const st = t.state || "wait", [c1, c2] = ARTS[i % ARTS.length];
-    return `<button class="tile" data-live="${esc(t.id)}" aria-label="${esc(liveTitle(t))} 기록 보기">
+  const list = items();
+  $("#liveRail").innerHTML = `<button class="tile add" id="railAdd">＋ 감시 등록</button>` + list.map((t, i) => {
+    const st = t.state || "wait", [c1, c2] = ARTS[i % ARTS.length], p = t.p ?? scoreAt(t, nowHour());
+    const sub = t.last_checked ? kstFmt(t.last_checked) + " 확인" : st === "pending" ? "등록 대기" : st === "local" ? "예측만" : "확인 전";
+    return `<button class="tile" data-k="${esc(key(t))}" aria-label="${esc(liveTitle(t))} 자세히">
       <div class="art" style="background:linear-gradient(135deg,${c1},${c2})"></div><div class="shade"></div>
-      <span class="chip">${t.special ? "스페셜관" : "전체"}</span><span class="chip r" style="color:${STCOL[st] || "#aaa"}">${STATE[st] || "대기"}</span>
-      <div class="t"><b>${esc(fmtDate(t.date))}</b><small>${esc(t.theater)}${t.movie ? " · " + esc(t.movie) : ""} · ${t.last_checked ? kstFmt(t.last_checked) + " 확인" : "확인 전"}</small>
-      <div class="pbar"><i style="width:${st === "open" ? 100 : (t.p || 0) * 100}%;background:${st === "open" ? "var(--ok)" : bandColor(t.p || 0)}"></i></div></div></button>`;
-  }).join("") || `<p class="mut">targets.json에 감시 대상이 없습니다.</p>`;
-  const runs = (status.runs || []).slice(-24).reverse();
+      <span class="chip">${t.mine ? "내 등록 · " : ""}${tabName(t)}</span><span class="chip r" style="color:${STCOL[st] || "#aaa"}">${STATE[st] || "대기"}</span>
+      <div class="t"><b>${esc(fmtDate(t.date))}</b><small>${esc(t.theater)}${t.movie ? " · " + esc(t.movie) : ""} · ${sub}</small>
+      <div class="pbar"><i style="width:${st === "open" ? 100 : p * 100}%;background:${st === "open" ? "var(--ok)" : bandColor(p)}"></i></div></div></button>`;
+  }).join("");
+  const runs = ((status && status.runs) || []).slice(-24).reverse();
   $("#runs").innerHTML = runs.map(r => {
     const bad = (r.errors || []).length, txt = `${kstFmt(r.t)} · 확인 ${(r.checked || []).length}${bad ? " · 실패 " + bad : ""}`;
     return r.url ? `<a href="${esc(r.url)}" class="${bad ? "bad" : ""}">${esc(txt)}</a>` : `<span class="${bad ? "bad" : ""}">${esc(txt)}</span>`;
   }).join("");
 }
-
-// ── 내 관심 상영
-function horizon(t) {
-  const d = Math.round((parseYmd(t.date) - today0()) / DAY);
-  if (d < 0) return "상영일이 지났습니다";
-  return d <= 7 ? `상영일까지 ${d}일 — 대개 이미 열려 있는 범위` : `상영일까지 ${d}일 — 보통 7~8일 전 사이에 열림`;
-}
-const mStatus = t => { const l = t.logs[t.logs.length - 1]; return l ? l.s : null; };
-function renderMine() {
-  const h = nowHour();
-  for (const t of mine) t._p = mStatus(t) === "open" ? 0 : scoreAt(t, h);
-  const list = mine.slice(); if (sortByScore) list.sort((a, b) => b._p - a._p);
-  $("#sortBtn").textContent = sortByScore ? "점수 높은 순" : "등록 순";
-  $("#rail").innerHTML = list.map(t => {
-    const st = mStatus(t), [c1, c2] = ARTS[t.art % ARTS.length], p = t._p;
-    const right = st === "open" ? `<span class="chip r" style="color:var(--ok)">오픈 확인</span>` : `<span class="chip r" style="color:${bandColor(p)}">${interval(p)}초</span>`;
-    return `<button class="tile" data-id="${esc(t.id)}" aria-label="${esc(t.movie)} 자세히">
-      <div class="art" style="background:linear-gradient(135deg,${c1},${c2})"></div><div class="shade"></div>
-      <span class="chip">${esc(t.hall)}</span>${right}
-      <div class="t"><b>${esc(t.movie)}</b><small>${esc(t.theater)} · ${esc(fmtDate(t.date))}</small>
-      <div class="pbar"><i style="width:${st === "open" ? 100 : p * 100}%;background:${st === "open" ? "var(--ok)" : bandColor(p)}"></i></div></div></button>`;
-  }).join("") + `<button class="tile add" id="railAdd">＋ 관심 상영 추가</button>`;
-}
-function renderAll() { renderHero(); renderLive(); renderMine(); }
+function renderAll() { renderHero(); renderLive(); }
 
 // ── 상세 창
 function curve(svg, ps) {
@@ -416,82 +402,75 @@ function curve(svg, ps) {
   s += `<polyline fill="none" stroke="#f3f3f6" stroke-width="2" points="${ps.map((v, k) => `${x(k)},${y(v)}`).join(" ")}"/>`;
   svg.innerHTML = s;
 }
-function drawCurve(t) { const h = nowHour(), ps = []; for (let k = 0; k < 72; k++) ps.push(scoreAt(t, new Date(h.getTime() + k * HOUR))); curve($("#curve"), ps); }
-function openLive(id) {
-  const t = liveList().find(i => i.id === id); if (!t) return; current = null;
-  $("#dTitle").textContent = liveTitle(t);
-  $("#dSub").textContent = `${fmtDate(t.date)} 상영 · ${t.release_date ? "개봉 " + fmtDate(t.release_date) : "개봉일 미입력(상영일로 계산)"} · 실시간 감시`;
+function issueUrl(m) {
+  const req = { id: m.id, theater: m.theater, date: m.date, special: !!m.special, movie: m.movie || "", release_date: m.release_date || "" };
+  const title = `[감시 등록] ${m.theater} ${tabName(m)} ${m.date}${m.movie ? " " + m.movie : ""}`;
+  const body = "오픈워치 페이지에서 자동으로 작성한 감시 등록 요청입니다. 그대로 '이슈 만들기(Create)'를 누르면 감시 목록 맨 앞에 들어갑니다.\n\n```json\n" + JSON.stringify(req) + "\n```\n";
+  return `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+function openDetail(k) {
+  const t = items().find(i => key(i) === k); if (!t) return;
   const st = t.state || "wait";
+  $("#dTitle").textContent = liveTitle(t);
+  $("#dSub").textContent = `${fmtDate(t.date)} 상영 · ${t.release_date ? "개봉 " + fmtDate(t.release_date) : "개봉일 미입력(상영일로 예측)"}${t.mine ? " · 내가 등록" : ""}`;
+  const p = scoreAt(t, nowHour());
   $("#dFacts").innerHTML = `<div><span class="note">현재 상태</span><b style="color:${STCOL[st] || "inherit"}">${STATE[st] || "첫 확인 대기"}</b></div>
-    <div><span class="note">예측 점수</span><b>${(t.p ?? 0).toFixed(2)}</b></div>
-    <div><span class="note">확인 주기</span><b>${t.state === "open" ? "감시 종료" : (t.interval_min || "—") + "분"}</b></div>
+    <div><span class="note">예측 점수</span><b>${p.toFixed(2)}</b></div>
+    <div><span class="note">확인 주기</span><b>${st === "open" ? "감시 종료" : t.interval_min ? t.interval_min + "분" : "—"}</b></div>
     <div><span class="note">마지막 확인</span><b>${t.last_checked ? kstFmt(t.last_checked) : "—"}</b></div>`;
-  const last = t.last || {}, cnn = last.cnn;
-  const hist = (t.history || []).slice(-60);
-  $("#dLive").innerHTML = `${t.shot ? `<div class="dshot"><img src="${esc(t.shot)}?v=${encodeURIComponent(t.last_checked || "")}" alt="최근 캡처"></div>` : ""}
+  const last = t.last || {}, cnn = last.cnn, hist = (t.history || []).slice(-60);
+  $("#dLive").innerHTML = st === "pending" ? `<p>아직 감시 목록에 들어가지 않았습니다. 깃허브 이슈 창에서 '이슈 만들기'를 누르면 자동으로 등록되고, 몇 분 안에 첫 확인 결과가 여기에 나옵니다.</p>`
+    : st === "local" ? `<p>이 기기에서 예측만 하는 상영입니다. 실제로 감시하려면 아래 '깃허브로 실시간 감시 등록'을 누르세요.</p>`
+    : `${t.shot ? `<div class="dshot"><img src="${esc(t.shot)}?v=${encodeURIComponent(t.last_checked || "")}" alt="최근 캡처"></div>` : ""}
     ${cnn ? `<p class="note" style="margin-top:8px">최근 판정 — HTML: ${last.dom === 1 ? "시간표 버튼 있음(오픈)" : last.dom === 0 ? "'준비하고 있습니다'(오픈 전)" : "판단 불가"} · CNN: 오픈 전 ${(cnn[0]*100).toFixed(1)}%, 오픈 ${(cnn[1]*100).toFixed(1)}%, 오류 ${(cnn[2]*100).toFixed(1)}%</p>` : ""}
     ${last.note ? `<p class="note">${esc(last.note)}</p>` : ""}
     <p class="note" style="margin-top:10px">확인 기록 (최근 ${hist.length}회, 왼쪽이 오래된 것)</p>
     <div class="hist">${hist.map(r => `<i style="background:${STCOL[r.state] || "#444"}" title="${esc(kstFmt(r.t))} ${esc(STATE[r.state] || r.state)}${r.note ? " — " + esc(r.note) : ""}"></i>`).join("")}</div>`;
-  $("#dMine").hidden = true;
-  $("#dLog").innerHTML = hist.slice().reverse().slice(0, 30).map(r => `<li><span>${esc(STATE[r.state] || r.state)}${r.note ? ` <small class="mut">${esc(r.note)}</small>` : ""}</span><span class="mut">${esc(kstFmt(r.t))}</span></li>`).join("") || `<li class="mut">아직 확인 기록이 없습니다</li>`;
+  const m = t.mine ? mine.find(x => x.id === t.mineId) : null;
+  $("#dActs").innerHTML = (m && (st === "pending" || st === "local") ? `<a class="btn acc" href="${esc(issueUrl(m))}" target="_blank" rel="noopener" data-reg="${esc(m.id)}">깃허브로 실시간 감시 등록</a>` : "") +
+    (m ? `<button class="btn sec" data-unpin="${esc(m.id)}">${st === "pending" || st === "local" ? "목록에서 지우기" : "맨 앞 고정 풀기"}</button>` : "");
+  $("#dLog").innerHTML = hist.slice().reverse().slice(0, 30).map(r => `<li><span>${esc(STATE[r.state] || r.state)}${r.note ? ` <small class="mut">${esc(r.note)}</small>` : ""}</span><span class="mut">${esc(kstFmt(r.t))}</span></li>`).join("");
   if (!$("#dlg").open) $("#dlg").showModal();
-  drawCurve(t);
-}
-function openMine(id) {
-  const t = mine.find(i => i.id === id); if (!t) return; current = t;
-  const st = mStatus(t), p = t._p;
-  $("#dTitle").textContent = t.movie;
-  $("#dSub").textContent = `${t.theater} ${t.hall} · ${fmtDate(t.date)} 상영 · 개봉 ${fmtDate(t.release)}`;
-  $("#dFacts").innerHTML = `<div><span class="note">지금 예측 점수</span><b>${st === "open" ? "—" : p.toFixed(2)}</b></div>
-    <div><span class="note">권장 확인 간격</span><b>${st === "open" ? "감시 종료" : interval(p) + "초"}</b></div>
-    <div><span class="note">최근 상태</span><b>${st ? MSTATUS[st] : "기록 없음"}</b></div>
-    <div><span class="note">예매 지평</span><b style="font-size:14px">${esc(horizon(t))}</b></div>`;
-  $("#dLive").innerHTML = ""; $("#dMine").hidden = false; $("#copyMsg").textContent = "";
-  $("#dLog").innerHTML = t.logs.slice().reverse().map(l => `<li><span>${MSTATUS[l.s]}</span><span class="mut">${fmtTime(l.t)}</span></li>`).join("") || `<li class="mut">아직 확인 기록이 없습니다</li>`;
-  if (!$("#dlg").open) $("#dlg").showModal();
-  drawCurve(t);
+  const h = nowHour(), ps = []; for (let k = 0; k < 72; k++) ps.push(scoreAt(t, new Date(h.getTime() + k * HOUR))); curve($("#curve"), ps);
 }
 document.addEventListener("click", e => {
-  const lt = e.target.closest("[data-live]"); if (lt) return openLive(lt.dataset.live);
-  const tile = e.target.closest(".tile[data-id]"); if (tile) return openMine(tile.dataset.id);
-  if (e.target.closest("#railAdd")) return openAdd();
+  const tile = e.target.closest(".tile[data-k]"); if (tile) return openDetail(tile.dataset.k);
+  if (e.target.closest("#railAdd,#h-add")) return openAdd();
+  const un = e.target.closest("[data-unpin]");
+  if (un) { mine = mine.filter(m => m.id !== un.dataset.unpin); save(); $("#dlg").close(); renderAll(); return; }
+  const rg = e.target.closest("[data-reg]");
+  if (rg) { const m = mine.find(x => x.id === rg.dataset.reg); if (m) { m.local = false; save(); renderAll(); } }
   if (e.target.closest("[data-close]")) e.target.closest("dialog").close();
-  const rec = e.target.closest("[data-rec]");
-  if (rec && current) { current.logs.push({ t: Date.now(), s: rec.dataset.rec }); save(); renderMine(); openMine(current.id); }
 });
-$("#h-open").onclick = () => { if ($("#h-open").dataset.id) openLive($("#h-open").dataset.id); };
-$("#undoRec").onclick = () => { if (current && current.logs.length) { current.logs.pop(); save(); renderMine(); openMine(current.id); } };
-$("#delBtn").onclick = () => { if (!current) return; mine = mine.filter(i => i !== current); current = null; save(); $("#dlg").close(); renderMine(); };
-$("#sortBtn").onclick = () => { sortByScore = !sortByScore; renderMine(); };
-$("#copyT").onclick = async () => {
-  if (!current) return;
-  const theaters = ["월드타워", "건대입구", "용산", "김포공항"];
-  const entry = { id: `${current.theater}-${current.date.slice(5).replace("-", "")}-${Date.now().toString(36).slice(-3)}`, movie: current.movie, theater: current.theater, region: "서울", date: current.date, special: current.hall !== "일반관", release_date: current.release };
-  const text = "  " + JSON.stringify(entry) + ",";
-  let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
-  $("#copyMsg").innerHTML = `${ok ? "복사했습니다." : "아래 줄을 복사하세요:<br><code>" + esc(text) + "</code><br>"} 저장소의 <a href="${REPO}/edit/main/targets.json" style="color:var(--acc2)">targets.json</a> 목록 안에 붙여 넣고 저장하면 다음 회차부터 실제로 감시합니다(저장소 주인만 가능).` + (theaters.includes(current.theater) ? "" : " 극장 이름은 롯데시네마 예매 페이지에 나오는 이름과 같아야 합니다.");
-};
+$("#h-open").onclick = () => { if ($("#h-open").dataset.k) openDetail($("#h-open").dataset.k); };
 for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", e => { if (e.target === d) d.close(); });
 
-// ── 추가
-function openAdd() { $("#addForm").reset(); $("#fErr").textContent = ""; $("#fDate").min = ymd(today0()); $("#addDlg").showModal(); $("#fMovie").focus(); }
+// ── 등록
+function openAdd() { $("#addForm").reset(); $("#fErr").textContent = ""; $("#fDate").min = ymd(today0()); $("#addDlg").showModal(); $("#fDate").focus(); }
+function readForm() {
+  const theater = $("#fTheater").value, special = $("#fTab").value === "1", date = $("#fDate").value, movie = $("#fMovie").value.trim(), release = $("#fRelease").value;
+  const err = m => { $("#fErr").textContent = m; return null; };
+  if (!date) return err("보려는 상영일을 고르세요.");
+  if (parseYmd(date) < today0()) return err("상영일이 이미 지났습니다. 오늘 이후 날짜를 고르세요.");
+  if ((parseYmd(date) - today0()) / DAY > 40) return err("상영일은 오늘부터 40일 안이어야 합니다.");
+  if (release && parseYmd(release) > parseYmd(date)) return err("개봉일이 상영일보다 늦을 수 없습니다. 날짜를 확인하세요.");
+  const m = { id: `${{"월드타워":"wt","용산":"ys","건대입구":"kd","김포공항":"gp","노원":"nw","가산디지털":"gs"}[theater]}-${date.slice(5).replace("-", "")}-${special ? "sp" : "all"}-${Date.now().toString(36).slice(-4)}`, theater, special, date, movie, release_date: release, added: Date.now() };
+  if (mine.some(x => sameShow(x, m))) { const x = mine.find(y => sameShow(y, m)); x.added = Date.now(); save(); $("#addDlg").close(); renderAll(); scrollTo({ top: 0 }); return null; }
+  return m;
+}
+function addMine(m, local) {
+  const L = liveMap(), already = Object.keys(L).find(k => sameShow(L[k], m));
+  if (already) { m.id = already; m.local = false; } else m.local = local;
+  mine.push(m); save(); $("#addDlg").close(); renderAll(); scrollTo({ top: 0, behavior: "smooth" });
+  return !already;
+}
 $("#addForm").addEventListener("submit", e => {
   e.preventDefault();
-  const movie = $("#fMovie").value.trim(), date = $("#fDate").value, release = $("#fRelease").value;
-  const err = m => { $("#fErr").textContent = m; };
-  if (!movie) return err("영화 제목을 입력하세요.");
-  if (!date) return err("보려는 상영일을 고르세요.");
-  if (!release) return err("영화 개봉일을 고르세요.");
-  if (parseYmd(date) < today0()) return err("상영일이 이미 지났습니다. 오늘 이후 날짜를 고르세요.");
-  if (parseYmd(release) > parseYmd(date)) return err("개봉일보다 앞선 상영일은 예매할 수 없습니다. 날짜를 확인하세요.");
-  if ((parseYmd(date) - today0()) / DAY > 60) return err("상영일은 오늘부터 60일 안이어야 합니다.");
-  const theater = $("#fTheater").value, hall = $("#fHall").value;
-  if (mine.some(i => i.movie === movie && i.theater === theater && i.hall === hall && i.date === date)) return err("같은 상영이 이미 목록에 있습니다.");
-  mine.push({ id: "u" + Date.now().toString(36), movie, theater, hall, date, release, logs: [], art: Math.floor(Math.random() * ARTS.length) });
-  save(); $("#addDlg").close(); sortByScore = true; renderMine();
+  const m = readForm(); if (!m) return;
+  const url = issueUrl(m);
+  if (addMine(m, false)) { try { window.open(url, "_blank", "noopener"); } catch (err) {} }
 });
-
+$("#localOnly").onclick = () => { const m = readForm(); if (m) addMine(m, true); };
 // ── 화면 판정
 let cnns = null;
 async function loadCNN() {
@@ -560,7 +539,7 @@ drop.addEventListener("dragleave", () => drop.classList.remove("on"));
 drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("on"); takeFile(e.dataTransfer.files[0]); });
 $("#sampleBtn").onclick = () => classify("sample_error.png");
 $("#liveShotBtn").onclick = () => {
-  const t = liveList().find(i => i.shot && i.last && i.last.cnn);
+  const t = items().find(i => i.shot && i.last && i.last.cnn);
   if (!t) { imgMsg("아직 판정할 실시간 캡처가 없습니다."); return; }
   classify(`${t.shot}?v=${encodeURIComponent(t.last_checked || "")}`);
 };
@@ -611,7 +590,7 @@ async function loadStatus() {
   }
   renderAll();
 }
-renderMine();
+renderAll();
 fetch("models/lstm.bin").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
   .then(b => { lstm = OpenModels.makeLSTM(b); loadStatus(); })
   .catch(() => { $("#h-tag").textContent = "예측 모델을 불러오지 못했습니다 — 새로고침해 보세요"; loadStatus(); });

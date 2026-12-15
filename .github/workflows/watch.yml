@@ -1,8 +1,10 @@
 name: watch
 
+# 한 번 실행되면 약 50분 동안 2분마다 깨어나 확인할 차례인 대상을 확인하고,
+# 끝날 때 자기 자신을 다시 실행한다(깃허브 예약 실행이 늦거나 멈춰도 감시가 이어지도록).
 on:
   schedule:
-    - cron: "*/10 * * * *"   # 10분마다 (깃허브 사정에 따라 늦어질 수 있음)
+    - cron: "7,37 * * * *"   # 사슬이 끊겼을 때 다시 잇는 예비 실행
   workflow_dispatch:
     inputs:
       force:
@@ -11,10 +13,11 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["targets.json", "watcher/**", ".github/workflows/watch.yml"]
+    paths: ["watcher/**", ".github/workflows/watch.yml"]
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: watch
@@ -23,7 +26,7 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,18 +35,18 @@ jobs:
           cache: pip
           cache-dependency-path: watcher/requirements.txt
       - run: pip install -r watcher/requirements.txt
-      - name: 감시 한 회차
+      - name: 감시 (약 50분)
         env:
           TZ: Asia/Seoul
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          FORCE: ${{ (github.event_name == 'push' || inputs.force) && '1' || '0' }}
-        run: python watcher/check.py
-      - name: 결과 저장
+          FORCE: ${{ inputs.force && '1' || '0' }}
         run: |
           git config user.name "openwatch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data
-          git diff --cached --quiet && exit 0
-          git commit -m "감시 결과 $(TZ=Asia/Seoul date '+%m/%d %H:%M')"
-          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
+          python watcher/check.py --loop 50
+      - name: 다음 실행 예약
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run watch.yml --ref main
