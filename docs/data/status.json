@@ -2198,6 +2198,12 @@
      "note": "2026-12-28이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 18.3
+    },
+    {
+     "t": "2026-12-16T13:53:14",
+     "p": 0.865,
+     "state": "fail",
+     "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
     }
    ],
    "movie": "",
@@ -2211,13 +2217,12 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1228-sp.png",
-   "last_checked": "2026-12-16T13:45:09",
+   "last_checked": "2026-12-16T13:53:14",
    "last": {
-    "t": "2026-12-16T13:45:09",
+    "t": "2026-12-16T13:53:14",
     "p": 0.865,
-    "note": "2026-12-28이(가) 아직 예매 달력에 없음",
-    "state": "before",
-    "sec": 18.3
+    "state": "fail",
+    "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
    },
    "added": null,
    "via": null
@@ -2635,6 +2640,13 @@
      "note": "2026-12-29이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 14.5
+    },
+    {
+     "t": "2026-12-16T13:53:14",
+     "p": 0.828,
+     "note": "2026-12-29이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 17.1
     }
    ],
    "movie": "",
@@ -2648,13 +2660,13 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1229-sp.png",
-   "last_checked": "2026-12-16T13:45:09",
+   "last_checked": "2026-12-16T13:53:14",
    "last": {
-    "t": "2026-12-16T13:45:09",
+    "t": "2026-12-16T13:53:14",
     "p": 0.828,
     "note": "2026-12-29이(가) 아직 예매 달력에 없음",
     "state": "before",
-    "sec": 14.5
+    "sec": 17.1
    },
    "added": null,
    "via": null
@@ -5735,29 +5747,6 @@
   }
  },
  "runs": [
-  {
-   "t": "2026-12-15T21:52:39",
-   "checked": [
-    "kd-1225-sp",
-    "kd-1224-sp"
-   ],
-   "skipped": [
-    "wt-1229-sp-2i12",
-    "gp-1225-sp",
-    "gp-1224-sp",
-    "ys-1225-sp",
-    "wt-1225-sp",
-    "wt-1222-sp",
-    "wt-1223-sp",
-    "wt-1224-sp",
-    "ys-1224-sp",
-    "ys-1228-sp",
-    "ys-1229-sp",
-    "ys-1230-sp"
-   ],
-   "errors": [],
-   "url": "https://github.com/kstm100/openwatch/actions/runs/49535821639"
-  },
   {
    "t": "2026-12-15T22:46:26",
    "checked": [
@@ -10338,6 +10327,33 @@
    ],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49719206585"
+  },
+  {
+   "t": "2026-12-16T13:53:14",
+   "checked": [
+    "ys-1229-sp"
+   ],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1225-sp",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp",
+    "ys-1230-sp"
+   ],
+   "errors": [
+    {
+     "id": "ys-1228-sp",
+     "msg": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    }
+   ],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49719206585"
   }
  ],
  "order": [
@@ -10356,7 +10372,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-16T13:50:27",
+ "updated": "2026-12-16T13:53:14",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
