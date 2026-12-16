@@ -48,7 +48,7 @@
    "date": "2026-12-22",
    "special": true,
    "release_date": "",
-   "p": 0.0249,
+   "p": 0.015,
    "dleft": 5,
    "interval_min": 10,
    "opened_at": "2026-12-14T21:55:38",
@@ -119,7 +119,7 @@
    "date": "2026-12-23",
    "special": true,
    "release_date": "",
-   "p": 0.0196,
+   "p": 0.0123,
    "dleft": 6,
    "interval_min": 10,
    "opened_at": "2026-12-14T21:55:38",
@@ -190,7 +190,7 @@
    "date": "2026-12-24",
    "special": true,
    "release_date": "",
-   "p": 0.0157,
+   "p": 0.0101,
    "dleft": 7,
    "interval_min": 10,
    "opened_at": "2026-12-14T21:55:38",
@@ -2511,7 +2511,7 @@
    "date": "2026-12-24",
    "special": true,
    "release_date": "",
-   "p": 0.0157,
+   "p": 0.0101,
    "dleft": 7,
    "interval_min": 10,
    "state": "before",
@@ -3179,7 +3179,7 @@
    "date": "2026-12-28",
    "special": true,
    "release_date": "",
-   "p": 0.0074,
+   "p": 0.0054,
    "dleft": 11,
    "interval_min": 60,
    "state": "before",
@@ -3848,7 +3848,7 @@
    "date": "2026-12-29",
    "special": true,
    "release_date": "",
-   "p": 0.0063,
+   "p": 0.0048,
    "dleft": 12,
    "interval_min": 60,
    "state": "before",
@@ -4447,7 +4447,7 @@
    "date": "2026-12-30",
    "special": true,
    "release_date": "",
-   "p": 0.0055,
+   "p": 0.0042,
    "dleft": 13,
    "interval_min": 60,
    "state": "before",
@@ -5913,6 +5913,12 @@
      "p": 0.013,
      "state": "fail",
      "note": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    },
+    {
+     "t": "2026-12-17T01:00:53",
+     "p": 0.009,
+     "state": "fail",
+     "note": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
     }
    ],
    "movie": "",
@@ -5923,15 +5929,15 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.0127,
+   "p": 0.0085,
    "dleft": 8,
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/kd-1225-sp.png",
-   "last_checked": "2026-12-17T00:52:35",
+   "last_checked": "2026-12-17T01:00:53",
    "last": {
-    "t": "2026-12-17T00:52:35",
-    "p": 0.013,
+    "t": "2026-12-17T01:00:53",
+    "p": 0.009,
     "state": "fail",
     "note": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
    }
@@ -7812,7 +7818,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.0157,
+   "p": 0.0101,
    "dleft": 7,
    "interval_min": 10,
    "state": "open",
@@ -7857,7 +7863,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.0127,
+   "p": 0.0085,
    "dleft": 8,
    "interval_min": 10,
    "opened_at": "2026-12-15T17:07:25",
@@ -7902,7 +7908,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.0157,
+   "p": 0.0101,
    "dleft": 7,
    "interval_min": 10,
    "opened_at": "2026-12-15T17:07:25",
@@ -7953,7 +7959,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.0127,
+   "p": 0.0085,
    "dleft": 8,
    "interval_min": 10,
    "state": "open",
@@ -7998,7 +8004,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.0127,
+   "p": 0.0085,
    "dleft": 8,
    "interval_min": 10,
    "opened_at": "2026-12-15T17:07:25",
@@ -8043,7 +8049,7 @@
    "release_date": "",
    "added": "2026-12-15T19:21:34",
    "via": "issue #1",
-   "p": 0.0063,
+   "p": 0.0048,
    "dleft": 12,
    "interval_min": 60,
    "opened_at": "2026-12-15T19:23:04",
@@ -8066,29 +8072,6 @@
   }
  },
  "runs": [
-  {
-   "t": "2026-12-16T12:03:42",
-   "checked": [
-    "kd-1224-sp",
-    "ys-1224-sp"
-   ],
-   "skipped": [
-    "wt-1229-sp-2i12",
-    "kd-1225-sp",
-    "gp-1225-sp",
-    "gp-1224-sp",
-    "ys-1225-sp",
-    "wt-1225-sp",
-    "wt-1222-sp",
-    "wt-1223-sp",
-    "wt-1224-sp",
-    "ys-1228-sp",
-    "ys-1229-sp",
-    "ys-1230-sp"
-   ],
-   "errors": [],
-   "url": "https://github.com/kstm100/openwatch/actions/runs/49705606576"
-  },
   {
    "t": "2026-12-16T12:06:29",
    "checked": [
@@ -12871,6 +12854,32 @@
     }
    ],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49831319682"
+  },
+  {
+   "t": "2026-12-17T01:00:53",
+   "checked": [],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp",
+    "ys-1230-sp"
+   ],
+   "errors": [
+    {
+     "id": "kd-1225-sp",
+     "msg": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    }
+   ],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49831319682"
   }
  ],
  "order": [
@@ -12889,7 +12898,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-17T00:56:44",
+ "updated": "2026-12-17T01:00:53",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
