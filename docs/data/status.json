@@ -2599,6 +2599,12 @@
      "p": 0.011,
      "state": "fail",
      "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    },
+    {
+     "t": "2026-12-17T03:19:54",
+     "p": 0.011,
+     "state": "fail",
+     "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
     }
    ],
    "movie": "",
@@ -2612,9 +2618,9 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1224-sp.png",
-   "last_checked": "2026-12-17T03:11:37",
+   "last_checked": "2026-12-17T03:19:54",
    "last": {
-    "t": "2026-12-17T03:11:37",
+    "t": "2026-12-17T03:19:54",
     "p": 0.011,
     "state": "fail",
     "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
@@ -8301,29 +8307,6 @@
  },
  "runs": [
   {
-   "t": "2026-12-16T13:39:26",
-   "checked": [
-    "kd-1225-sp",
-    "ys-1230-sp"
-   ],
-   "skipped": [
-    "wt-1229-sp-2i12",
-    "kd-1224-sp",
-    "gp-1225-sp",
-    "gp-1224-sp",
-    "ys-1225-sp",
-    "wt-1225-sp",
-    "wt-1222-sp",
-    "wt-1223-sp",
-    "wt-1224-sp",
-    "ys-1224-sp",
-    "ys-1228-sp",
-    "ys-1229-sp"
-   ],
-   "errors": [],
-   "url": "https://github.com/kstm100/openwatch/actions/runs/49719206585"
-  },
-  {
    "t": "2026-12-16T13:42:21",
    "checked": [
     "ys-1224-sp"
@@ -13222,6 +13205,32 @@
     }
    ],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49863342150"
+  },
+  {
+   "t": "2026-12-17T03:19:54",
+   "checked": [],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1225-sp",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp",
+    "ys-1230-sp"
+   ],
+   "errors": [
+    {
+     "id": "ys-1224-sp",
+     "msg": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    }
+   ],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49863342150"
   }
  ],
  "order": [
@@ -13240,7 +13249,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-17T03:15:46",
+ "updated": "2026-12-17T03:19:54",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
