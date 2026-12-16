@@ -2371,6 +2371,13 @@
      "note": "2026-12-30이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 14.8
+    },
+    {
+     "t": "2026-12-16T11:11:49",
+     "p": 0.782,
+     "note": "2026-12-30이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 14.8
     }
    ],
    "movie": "",
@@ -2384,9 +2391,9 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1230-sp.png",
-   "last_checked": "2026-12-16T11:03:21",
+   "last_checked": "2026-12-16T11:11:49",
    "last": {
-    "t": "2026-12-16T11:03:21",
+    "t": "2026-12-16T11:11:49",
     "p": 0.782,
     "note": "2026-12-30이(가) 아직 예매 달력에 없음",
     "state": "before",
@@ -3033,6 +3040,19 @@
      "note": "",
      "state": "before",
      "sec": 25.0
+    },
+    {
+     "t": "2026-12-16T11:11:49",
+     "p": 0.928,
+     "dom": 0,
+     "cnn": [
+      0.639,
+      0.361,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 23.8
     }
    ],
    "movie": "",
@@ -3048,9 +3068,9 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/kd-1225-sp.png",
-   "last_checked": "2026-12-16T11:03:21",
+   "last_checked": "2026-12-16T11:11:49",
    "last": {
-    "t": "2026-12-16T11:03:21",
+    "t": "2026-12-16T11:11:49",
     "p": 0.928,
     "dom": 0,
     "cnn": [
@@ -3060,7 +3080,7 @@
     ],
     "note": "",
     "state": "before",
-    "sec": 25.0
+    "sec": 23.8
    }
   },
   "kd-1224-sp": {
@@ -8821,6 +8841,29 @@
    ],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49698503598"
+  },
+  {
+   "t": "2026-12-16T11:11:49",
+   "checked": [
+    "kd-1225-sp",
+    "ys-1230-sp"
+   ],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp"
+   ],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49698503598"
   }
  ],
  "order": [
@@ -8839,7 +8882,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-16T11:09:11",
+ "updated": "2026-12-16T11:11:49",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
