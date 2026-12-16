@@ -6813,6 +6813,12 @@
      "p": 0.887,
      "state": "fail",
      "note": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    },
+    {
+     "t": "2026-12-17T08:46:45",
+     "p": 0.887,
+     "state": "fail",
+     "note": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
     }
    ],
    "movie": "",
@@ -6828,9 +6834,9 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/kd-1225-sp.png",
-   "last_checked": "2026-12-17T08:38:07",
+   "last_checked": "2026-12-17T08:46:45",
    "last": {
-    "t": "2026-12-17T08:38:07",
+    "t": "2026-12-17T08:46:45",
     "p": 0.887,
     "state": "fail",
     "note": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
@@ -8966,29 +8972,6 @@
   }
  },
  "runs": [
-  {
-   "t": "2026-12-16T17:53:44",
-   "checked": [
-    "kd-1225-sp",
-    "ys-1230-sp"
-   ],
-   "skipped": [
-    "wt-1229-sp-2i12",
-    "kd-1224-sp",
-    "gp-1225-sp",
-    "gp-1224-sp",
-    "ys-1225-sp",
-    "wt-1225-sp",
-    "wt-1222-sp",
-    "wt-1223-sp",
-    "wt-1224-sp",
-    "ys-1224-sp",
-    "ys-1228-sp",
-    "ys-1229-sp"
-   ],
-   "errors": [],
-   "url": "https://github.com/kstm100/openwatch/actions/runs/49755797549"
-  },
   {
    "t": "2026-12-16T17:56:30",
    "checked": [
@@ -14201,6 +14184,32 @@
     }
    ],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49931949361"
+  },
+  {
+   "t": "2026-12-17T08:46:45",
+   "checked": [],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp",
+    "ys-1230-sp"
+   ],
+   "errors": [
+    {
+     "id": "kd-1225-sp",
+     "msg": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    }
+   ],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49931949361"
   }
  ],
  "order": [
@@ -14219,7 +14228,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-17T08:42:24",
+ "updated": "2026-12-17T08:46:45",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
