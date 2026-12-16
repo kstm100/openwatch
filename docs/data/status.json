@@ -2261,6 +2261,19 @@
      "note": "",
      "state": "before",
      "sec": 42.1
+    },
+    {
+     "t": "2026-12-16T19:46:10",
+     "p": 0.642,
+     "dom": 0,
+     "cnn": [
+      0.59,
+      0.41,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 25.7
     }
    ],
    "movie": "",
@@ -2274,9 +2287,9 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1224-sp.png",
-   "last_checked": "2026-12-16T19:36:57",
+   "last_checked": "2026-12-16T19:46:10",
    "last": {
-    "t": "2026-12-16T19:36:57",
+    "t": "2026-12-16T19:46:10",
     "p": 0.642,
     "dom": 0,
     "cnn": [
@@ -2286,7 +2299,7 @@
     ],
     "note": "",
     "state": "before",
-    "sec": 42.1
+    "sec": 25.7
    },
    "added": null,
    "via": null
@@ -2899,6 +2912,13 @@
      "note": "2026-12-28이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 21.3
+    },
+    {
+     "t": "2026-12-16T19:46:10",
+     "p": 0.369,
+     "note": "2026-12-28이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 15.0
     }
    ],
    "movie": "",
@@ -2912,13 +2932,13 @@
    "interval_min": 60,
    "state": "before",
    "shot": "data/shots/ys-1228-sp.png",
-   "last_checked": "2026-12-16T18:48:09",
+   "last_checked": "2026-12-16T19:46:10",
    "last": {
-    "t": "2026-12-16T18:48:09",
-    "p": 0.548,
+    "t": "2026-12-16T19:46:10",
+    "p": 0.369,
     "note": "2026-12-28이(가) 아직 예매 달력에 없음",
     "state": "before",
-    "sec": 21.3
+    "sec": 15.0
    },
    "added": null,
    "via": null
@@ -3532,6 +3552,13 @@
      "note": "2026-12-29이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 14.6
+    },
+    {
+     "t": "2026-12-16T19:46:10",
+     "p": 0.279,
+     "note": "2026-12-29이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 14.7
     }
    ],
    "movie": "",
@@ -3545,13 +3572,13 @@
    "interval_min": 60,
    "state": "before",
    "shot": "data/shots/ys-1229-sp.png",
-   "last_checked": "2026-12-16T18:48:09",
+   "last_checked": "2026-12-16T19:46:10",
    "last": {
-    "t": "2026-12-16T18:48:09",
-    "p": 0.476,
+    "t": "2026-12-16T19:46:10",
+    "p": 0.279,
     "note": "2026-12-29이(가) 아직 예매 달력에 없음",
     "state": "before",
-    "sec": 14.6
+    "sec": 14.7
    },
    "added": null,
    "via": null
@@ -7651,29 +7678,6 @@
   }
  },
  "runs": [
-  {
-   "t": "2026-12-16T09:26:52",
-   "checked": [
-    "ys-1228-sp",
-    "ys-1229-sp"
-   ],
-   "skipped": [
-    "wt-1229-sp-2i12",
-    "kd-1225-sp",
-    "kd-1224-sp",
-    "gp-1225-sp",
-    "gp-1224-sp",
-    "ys-1225-sp",
-    "wt-1225-sp",
-    "wt-1222-sp",
-    "wt-1223-sp",
-    "wt-1224-sp",
-    "ys-1224-sp",
-    "ys-1230-sp"
-   ],
-   "errors": [],
-   "url": "https://github.com/kstm100/openwatch/actions/runs/49683395895"
-  },
   {
    "t": "2026-12-16T09:29:40",
    "checked": [
@@ -12270,6 +12274,29 @@
    ],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49774079650"
+  },
+  {
+   "t": "2026-12-16T19:46:10",
+   "checked": [
+    "ys-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp"
+   ],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1225-sp",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1230-sp"
+   ],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49774079650"
   }
  ],
  "order": [
@@ -12288,7 +12315,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-16T19:39:41",
+ "updated": "2026-12-16T19:46:10",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
