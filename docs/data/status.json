@@ -5288,6 +5288,19 @@
      "note": "",
      "state": "before",
      "sec": 24.9
+    },
+    {
+     "t": "2026-12-16T18:32:07",
+     "p": 0.713,
+     "dom": 0,
+     "cnn": [
+      0.545,
+      0.455,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 27.0
     }
    ],
    "movie": "",
@@ -5303,9 +5316,9 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/kd-1225-sp.png",
-   "last_checked": "2026-12-16T18:22:21",
+   "last_checked": "2026-12-16T18:32:07",
    "last": {
-    "t": "2026-12-16T18:22:21",
+    "t": "2026-12-16T18:32:07",
     "p": 0.713,
     "dom": 0,
     "cnn": [
@@ -5315,7 +5328,7 @@
     ],
     "note": "",
     "state": "before",
-    "sec": 24.9
+    "sec": 27.0
    }
   },
   "kd-1224-sp": {
@@ -7448,29 +7461,6 @@
   }
  },
  "runs": [
-  {
-   "t": "2026-12-16T08:42:32",
-   "checked": [
-    "ys-1228-sp",
-    "ys-1229-sp",
-    "ys-1230-sp"
-   ],
-   "skipped": [
-    "wt-1229-sp-2i12",
-    "kd-1225-sp",
-    "kd-1224-sp",
-    "gp-1225-sp",
-    "gp-1224-sp",
-    "ys-1225-sp",
-    "wt-1225-sp",
-    "wt-1222-sp",
-    "wt-1223-sp",
-    "wt-1224-sp",
-    "ys-1224-sp"
-   ],
-   "errors": [],
-   "url": "https://github.com/kstm100/openwatch/actions/runs/49675535762"
-  },
   {
    "t": "2026-12-16T08:45:26",
    "checked": [
@@ -12067,6 +12057,29 @@
    ],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49755797549"
+  },
+  {
+   "t": "2026-12-16T18:32:07",
+   "checked": [
+    "kd-1225-sp"
+   ],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp",
+    "ys-1230-sp"
+   ],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49764825944"
   }
  ],
  "order": [
@@ -12085,7 +12098,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-16T18:29:14",
+ "updated": "2026-12-16T18:32:07",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
