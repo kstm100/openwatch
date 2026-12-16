@@ -1884,6 +1884,19 @@
      "note": "",
      "state": "before",
      "sec": 20.8
+    },
+    {
+     "t": "2026-12-16T15:20:12",
+     "p": 0.904,
+     "dom": 0,
+     "cnn": [
+      0.59,
+      0.41,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 20.5
     }
    ],
    "movie": "",
@@ -1897,9 +1910,9 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1224-sp.png",
-   "last_checked": "2026-12-16T15:11:55",
+   "last_checked": "2026-12-16T15:20:12",
    "last": {
-    "t": "2026-12-16T15:11:55",
+    "t": "2026-12-16T15:20:12",
     "p": 0.904,
     "dom": 0,
     "cnn": [
@@ -1909,7 +1922,7 @@
     ],
     "note": "",
     "state": "before",
-    "sec": 20.8
+    "sec": 20.5
    },
    "added": null,
    "via": null
@@ -6090,6 +6103,19 @@
      "note": "",
      "state": "before",
      "sec": 24.9
+    },
+    {
+     "t": "2026-12-16T15:20:12",
+     "p": 0.904,
+     "dom": 0,
+     "cnn": [
+      0.553,
+      0.447,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 24.1
     }
    ],
    "movie": "",
@@ -6105,9 +6131,9 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/kd-1224-sp.png",
-   "last_checked": "2026-12-16T15:11:55",
+   "last_checked": "2026-12-16T15:20:12",
    "last": {
-    "t": "2026-12-16T15:11:55",
+    "t": "2026-12-16T15:20:12",
     "p": 0.904,
     "dom": 0,
     "cnn": [
@@ -6117,7 +6143,7 @@
     ],
     "note": "",
     "state": "before",
-    "sec": 24.9
+    "sec": 24.1
    }
   },
   "gp-1225-sp": {
@@ -6353,29 +6379,6 @@
   }
  },
  "runs": [
-  {
-   "t": "2026-12-16T02:48:22",
-   "checked": [
-    "kd-1225-sp"
-   ],
-   "skipped": [
-    "wt-1229-sp-2i12",
-    "kd-1224-sp",
-    "gp-1225-sp",
-    "gp-1224-sp",
-    "ys-1225-sp",
-    "wt-1225-sp",
-    "wt-1222-sp",
-    "wt-1223-sp",
-    "wt-1224-sp",
-    "ys-1224-sp",
-    "ys-1228-sp",
-    "ys-1229-sp",
-    "ys-1230-sp"
-   ],
-   "errors": [],
-   "url": "https://github.com/kstm100/openwatch/actions/runs/49597275595"
-  },
   {
    "t": "2026-12-16T02:55:12",
    "checked": [
@@ -10972,6 +10975,29 @@
    ],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49732690147"
+  },
+  {
+   "t": "2026-12-16T15:20:12",
+   "checked": [
+    "kd-1224-sp",
+    "ys-1224-sp"
+   ],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1225-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp",
+    "ys-1230-sp"
+   ],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49732690147"
   }
  ],
  "order": [
@@ -10990,7 +11016,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-16T15:17:29",
+ "updated": "2026-12-16T15:20:12",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
