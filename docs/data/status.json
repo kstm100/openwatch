@@ -1678,6 +1678,13 @@
      "note": "2026-12-28이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 19.6
+    },
+    {
+     "t": "2026-12-16T10:19:58",
+     "p": 0.843,
+     "note": "2026-12-28이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 19.6
     }
    ],
    "movie": "",
@@ -1691,9 +1698,9 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1228-sp.png",
-   "last_checked": "2026-12-16T10:11:16",
+   "last_checked": "2026-12-16T10:19:58",
    "last": {
-    "t": "2026-12-16T10:11:16",
+    "t": "2026-12-16T10:19:58",
     "p": 0.843,
     "note": "2026-12-28이(가) 아직 예매 달력에 없음",
     "state": "before",
@@ -1933,6 +1940,13 @@
      "note": "2026-12-29이(가) 아직 예매 달력에 없음",
      "state": "before",
      "sec": 15.3
+    },
+    {
+     "t": "2026-12-16T10:19:58",
+     "p": 0.801,
+     "note": "2026-12-29이(가) 아직 예매 달력에 없음",
+     "state": "before",
+     "sec": 14.6
     }
    ],
    "movie": "",
@@ -1946,13 +1960,13 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1229-sp.png",
-   "last_checked": "2026-12-16T10:11:16",
+   "last_checked": "2026-12-16T10:19:58",
    "last": {
-    "t": "2026-12-16T10:11:16",
+    "t": "2026-12-16T10:19:58",
     "p": 0.801,
     "note": "2026-12-29이(가) 아직 예매 달력에 없음",
     "state": "before",
-    "sec": 15.3
+    "sec": 14.6
    },
    "added": null,
    "via": null
@@ -8010,6 +8024,29 @@
    ],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/49691260340"
+  },
+  {
+   "t": "2026-12-16T10:19:58",
+   "checked": [
+    "ys-1228-sp",
+    "ys-1229-sp"
+   ],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1225-sp",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp",
+    "ys-1230-sp"
+   ],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/49691260340"
   }
  ],
  "order": [
@@ -8028,7 +8065,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-16T10:16:54",
+ "updated": "2026-12-16T10:19:58",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
