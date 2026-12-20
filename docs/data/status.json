@@ -48,7 +48,7 @@
    "date": "2026-12-22",
    "special": true,
    "release_date": "",
-   "p": 0.8317,
+   "p": 0.8345,
    "dleft": 2,
    "interval_min": 10,
    "opened_at": "2026-12-14T21:55:38",
@@ -119,7 +119,7 @@
    "date": "2026-12-23",
    "special": true,
    "release_date": "",
-   "p": 0.8034,
+   "p": 0.8021,
    "dleft": 3,
    "interval_min": 10,
    "opened_at": "2026-12-14T21:55:38",
@@ -190,7 +190,7 @@
    "date": "2026-12-24",
    "special": true,
    "release_date": "",
-   "p": 0.7707,
+   "p": 0.7639,
    "dleft": 4,
    "interval_min": 10,
    "opened_at": "2026-12-14T21:55:38",
@@ -215,12 +215,6 @@
   },
   "ys-1224-sp": {
    "history": [
-    {
-     "t": "2026-12-18T18:31:32",
-     "p": 0.911,
-     "state": "fail",
-     "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
-    },
     {
      "t": "2026-12-18T18:40:07",
      "p": 0.911,
@@ -2014,6 +2008,12 @@
      "p": 0.771,
      "state": "fail",
      "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    },
+    {
+     "t": "2026-12-20T13:05:13",
+     "p": 0.764,
+     "state": "fail",
+     "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
     }
    ],
    "movie": "",
@@ -2022,15 +2022,15 @@
    "date": "2026-12-24",
    "special": true,
    "release_date": "",
-   "p": 0.7707,
+   "p": 0.7639,
    "dleft": 4,
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1224-sp.png",
-   "last_checked": "2026-12-20T12:56:49",
+   "last_checked": "2026-12-20T13:05:13",
    "last": {
-    "t": "2026-12-20T12:56:49",
-    "p": 0.771,
+    "t": "2026-12-20T13:05:13",
+    "p": 0.764,
     "state": "fail",
     "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
    },
@@ -3846,7 +3846,7 @@
    "date": "2026-12-28",
    "special": true,
    "release_date": "",
-   "p": 0.6063,
+   "p": 0.5725,
    "dleft": 8,
    "interval_min": 10,
    "state": "before",
@@ -5718,7 +5718,7 @@
    "date": "2026-12-29",
    "special": true,
    "release_date": "",
-   "p": 0.5603,
+   "p": 0.5216,
    "dleft": 9,
    "interval_min": 20,
    "state": "before",
@@ -7602,7 +7602,7 @@
    "date": "2026-12-30",
    "special": true,
    "release_date": "",
-   "p": 0.513,
+   "p": 0.4729,
    "dleft": 10,
    "interval_min": 20,
    "state": "before",
@@ -7619,12 +7619,6 @@
   },
   "kd-1225-sp": {
    "history": [
-    {
-     "t": "2026-12-18T18:27:06",
-     "p": 0.901,
-     "state": "fail",
-     "note": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
-    },
     {
      "t": "2026-12-18T18:35:41",
      "p": 0.901,
@@ -9418,6 +9412,12 @@
      "p": 0.734,
      "state": "fail",
      "note": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    },
+    {
+     "t": "2026-12-20T13:05:13",
+     "p": 0.721,
+     "state": "fail",
+     "note": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
     }
    ],
    "movie": "",
@@ -9428,15 +9428,15 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.734,
+   "p": 0.7205,
    "dleft": 5,
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/kd-1225-sp.png",
-   "last_checked": "2026-12-20T12:56:49",
+   "last_checked": "2026-12-20T13:05:13",
    "last": {
-    "t": "2026-12-20T12:56:49",
-    "p": 0.734,
+    "t": "2026-12-20T13:05:13",
+    "p": 0.721,
     "state": "fail",
     "note": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
    }
@@ -11317,7 +11317,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.7707,
+   "p": 0.7639,
    "dleft": 4,
    "interval_min": 10,
    "state": "open",
@@ -11362,7 +11362,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.734,
+   "p": 0.7205,
    "dleft": 5,
    "interval_min": 10,
    "opened_at": "2026-12-15T17:07:25",
@@ -11407,7 +11407,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.7707,
+   "p": 0.7639,
    "dleft": 4,
    "interval_min": 10,
    "opened_at": "2026-12-15T17:07:25",
@@ -11458,7 +11458,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.734,
+   "p": 0.7205,
    "dleft": 5,
    "interval_min": 10,
    "state": "open",
@@ -11503,7 +11503,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.734,
+   "p": 0.7205,
    "dleft": 5,
    "interval_min": 10,
    "opened_at": "2026-12-15T17:07:25",
@@ -11548,7 +11548,7 @@
    "release_date": "",
    "added": "2026-12-15T19:21:34",
    "via": "issue #1",
-   "p": 0.5603,
+   "p": 0.5216,
    "dleft": 9,
    "interval_min": 20,
    "opened_at": "2026-12-15T19:23:04",
@@ -11571,32 +11571,6 @@
   }
  },
  "runs": [
-  {
-   "t": "2026-12-20T00:26:44",
-   "checked": [],
-   "skipped": [
-    "wt-1229-sp-2i12",
-    "kd-1225-sp",
-    "kd-1224-sp",
-    "gp-1225-sp",
-    "gp-1224-sp",
-    "ys-1225-sp",
-    "wt-1225-sp",
-    "wt-1222-sp",
-    "wt-1223-sp",
-    "wt-1224-sp",
-    "ys-1224-sp",
-    "ys-1229-sp",
-    "ys-1230-sp"
-   ],
-   "errors": [
-    {
-     "id": "ys-1228-sp",
-     "msg": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
-    }
-   ],
-   "url": "https://github.com/kstm100/openwatch/actions/runs/50497152698"
-  },
   {
    "t": "2026-12-20T00:32:53",
    "checked": [],
@@ -17091,6 +17065,35 @@
     }
    ],
    "url": "https://github.com/kstm100/openwatch/actions/runs/50574858835"
+  },
+  {
+   "t": "2026-12-20T13:05:13",
+   "checked": [],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp",
+    "ys-1230-sp"
+   ],
+   "errors": [
+    {
+     "id": "kd-1225-sp",
+     "msg": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    },
+    {
+     "id": "ys-1224-sp",
+     "msg": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
+    }
+   ],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/50574858835"
   }
  ],
  "order": [
@@ -17109,7 +17112,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-20T12:59:04",
+ "updated": "2026-12-20T13:05:13",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
