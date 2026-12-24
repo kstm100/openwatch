@@ -48,9 +48,9 @@
    "date": "2026-12-22",
    "special": true,
    "release_date": "",
-   "p": 0.7919,
+   "p": 0.6981,
    "dleft": -2,
-   "interval_min": 10,
+   "interval_min": 20,
    "opened_at": "2026-12-14T21:55:38",
    "state": "ended",
    "shot": "data/shots/wt-1222-sp.png",
@@ -119,9 +119,9 @@
    "date": "2026-12-23",
    "special": true,
    "release_date": "",
-   "p": 0.7651,
+   "p": 0.6477,
    "dleft": -1,
-   "interval_min": 10,
+   "interval_min": 20,
    "opened_at": "2026-12-14T21:55:38",
    "state": "ended",
    "shot": "data/shots/wt-1223-sp.png",
@@ -190,7 +190,7 @@
    "date": "2026-12-24",
    "special": true,
    "release_date": "",
-   "p": 0.7341,
+   "p": 0.5799,
    "dleft": 0,
    "interval_min": 10,
    "opened_at": "2026-12-14T21:55:38",
@@ -2029,7 +2029,7 @@
    "date": "2026-12-24",
    "special": true,
    "release_date": "",
-   "p": 0.7341,
+   "p": 0.5799,
    "dleft": 0,
    "interval_min": 10,
    "state": "open",
@@ -5037,7 +5037,7 @@
    "date": "2026-12-28",
    "special": true,
    "release_date": "",
-   "p": 0.496,
+   "p": 0.1935,
    "dleft": 4,
    "interval_min": 10,
    "state": "open",
@@ -8052,7 +8052,7 @@
    "date": "2026-12-29",
    "special": true,
    "release_date": "",
-   "p": 0.3943,
+   "p": 0.1346,
    "dleft": 5,
    "interval_min": 10,
    "state": "open",
@@ -8077,12 +8077,6 @@
   },
   "ys-1230-sp": {
    "history": [
-    {
-     "t": "2026-12-23T02:43:37",
-     "p": 0.007,
-     "state": "fail",
-     "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
-    },
     {
      "t": "2026-12-23T02:52:12",
      "p": 0.007,
@@ -11444,6 +11438,19 @@
      "note": "",
      "state": "before",
      "sec": 21.6
+    },
+    {
+     "t": "2026-12-24T23:06:22",
+     "p": 0.097,
+     "dom": 0,
+     "cnn": [
+      0.527,
+      0.473,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 32.4
     }
    ],
    "movie": "",
@@ -11452,15 +11459,15 @@
    "date": "2026-12-30",
    "special": true,
    "release_date": "",
-   "p": 0.2931,
+   "p": 0.0974,
    "dleft": 6,
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1230-sp.png",
-   "last_checked": "2026-12-24T22:57:57",
+   "last_checked": "2026-12-24T23:06:22",
    "last": {
-    "t": "2026-12-24T22:57:57",
-    "p": 0.293,
+    "t": "2026-12-24T23:06:22",
+    "p": 0.097,
     "dom": 0,
     "cnn": [
      0.527,
@@ -11469,7 +11476,7 @@
     ],
     "note": "",
     "state": "before",
-    "sec": 21.6
+    "sec": 32.4
    },
    "added": null,
    "via": null
@@ -13292,7 +13299,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.6951,
+   "p": 0.4985,
    "dleft": 1,
    "interval_min": 10,
    "state": "open",
@@ -15189,7 +15196,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.7341,
+   "p": 0.5799,
    "dleft": 0,
    "interval_min": 10,
    "state": "open",
@@ -15234,7 +15241,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.6951,
+   "p": 0.4985,
    "dleft": 1,
    "interval_min": 10,
    "opened_at": "2026-12-15T17:07:25",
@@ -15279,7 +15286,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.7341,
+   "p": 0.5799,
    "dleft": 0,
    "interval_min": 10,
    "opened_at": "2026-12-15T17:07:25",
@@ -15330,7 +15337,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.6951,
+   "p": 0.4985,
    "dleft": 1,
    "interval_min": 10,
    "state": "open",
@@ -15375,7 +15382,7 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.6951,
+   "p": 0.4985,
    "dleft": 1,
    "interval_min": 10,
    "opened_at": "2026-12-15T17:07:25",
@@ -15420,7 +15427,7 @@
    "release_date": "",
    "added": "2026-12-15T19:21:34",
    "via": "issue #1",
-   "p": 0.3943,
+   "p": 0.1346,
    "dleft": 5,
    "interval_min": 10,
    "opened_at": "2026-12-15T19:23:04",
@@ -15443,29 +15450,6 @@
   }
  },
  "runs": [
-  {
-   "t": "2026-12-23T17:19:35",
-   "checked": [
-    "ys-1228-sp",
-    "ys-1229-sp",
-    "ys-1230-sp"
-   ],
-   "skipped": [
-    "wt-1229-sp-2i12",
-    "kd-1225-sp",
-    "kd-1224-sp",
-    "gp-1225-sp",
-    "gp-1224-sp",
-    "ys-1225-sp",
-    "wt-1225-sp",
-    "wt-1222-sp",
-    "wt-1223-sp",
-    "wt-1224-sp",
-    "ys-1224-sp"
-   ],
-   "errors": [],
-   "url": "https://github.com/kstm100/openwatch/actions/runs/51281475621"
-  },
   {
    "t": "2026-12-23T17:28:34",
    "checked": [
@@ -20042,6 +20026,29 @@
    ],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/51598197181"
+  },
+  {
+   "t": "2026-12-24T23:06:22",
+   "checked": [
+    "ys-1230-sp"
+   ],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1225-sp",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp"
+   ],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/51598197181"
   }
  ],
  "order": [
@@ -20060,7 +20067,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-24T22:57:57",
+ "updated": "2026-12-24T23:06:22",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
