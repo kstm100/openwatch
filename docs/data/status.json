@@ -2055,12 +2055,6 @@
   "ys-1228-sp": {
    "history": [
     {
-     "t": "2026-12-22T17:47:40",
-     "p": 0.858,
-     "state": "fail",
-     "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
-    },
-    {
      "t": "2026-12-22T17:56:16",
      "p": 0.858,
      "state": "fail",
@@ -4980,6 +4974,19 @@
      "note": "",
      "state": "before",
      "sec": 22.4
+    },
+    {
+     "t": "2026-12-24T14:14:51",
+     "p": 0.956,
+     "dom": 0,
+     "cnn": [
+      0.706,
+      0.294,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 23.6
     }
    ],
    "movie": "",
@@ -4993,9 +5000,9 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1228-sp.png",
-   "last_checked": "2026-12-24T14:05:52",
+   "last_checked": "2026-12-24T14:14:51",
    "last": {
-    "t": "2026-12-24T14:05:52",
+    "t": "2026-12-24T14:14:51",
     "p": 0.956,
     "dom": 0,
     "cnn": [
@@ -5005,19 +5012,13 @@
     ],
     "note": "",
     "state": "before",
-    "sec": 22.4
+    "sec": 23.6
    },
    "added": null,
    "via": null
   },
   "ys-1229-sp": {
    "history": [
-    {
-     "t": "2026-12-22T17:47:40",
-     "p": 0.837,
-     "state": "fail",
-     "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
-    },
     {
      "t": "2026-12-22T17:56:16",
      "p": 0.837,
@@ -7945,6 +7946,19 @@
      "note": "",
      "state": "before",
      "sec": 17.3
+    },
+    {
+     "t": "2026-12-24T14:14:51",
+     "p": 0.954,
+     "dom": 0,
+     "cnn": [
+      0.7,
+      0.3,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 17.4
     }
    ],
    "movie": "",
@@ -7958,9 +7972,9 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1229-sp.png",
-   "last_checked": "2026-12-24T14:05:52",
+   "last_checked": "2026-12-24T14:14:51",
    "last": {
-    "t": "2026-12-24T14:05:52",
+    "t": "2026-12-24T14:14:51",
     "p": 0.954,
     "dom": 0,
     "cnn": [
@@ -7970,19 +7984,13 @@
     ],
     "note": "",
     "state": "before",
-    "sec": 17.3
+    "sec": 17.4
    },
    "added": null,
    "via": null
   },
   "ys-1230-sp": {
    "history": [
-    {
-     "t": "2026-12-22T17:47:40",
-     "p": 0.813,
-     "state": "fail",
-     "note": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
-    },
     {
      "t": "2026-12-22T17:56:16",
      "p": 0.813,
@@ -10910,6 +10918,19 @@
      "note": "",
      "state": "before",
      "sec": 17.2
+    },
+    {
+     "t": "2026-12-24T14:14:51",
+     "p": 0.951,
+     "dom": 0,
+     "cnn": [
+      0.692,
+      0.308,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 18.5
     }
    ],
    "movie": "",
@@ -10923,9 +10944,9 @@
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1230-sp.png",
-   "last_checked": "2026-12-24T14:05:52",
+   "last_checked": "2026-12-24T14:14:51",
    "last": {
-    "t": "2026-12-24T14:05:52",
+    "t": "2026-12-24T14:14:51",
     "p": 0.951,
     "dom": 0,
     "cnn": [
@@ -10935,7 +10956,7 @@
     ],
     "note": "",
     "state": "before",
-    "sec": 17.2
+    "sec": 18.5
    },
    "added": null,
    "via": null
@@ -14909,44 +14930,6 @@
   }
  },
  "runs": [
-  {
-   "t": "2026-12-23T08:13:09",
-   "checked": [],
-   "skipped": [
-    "wt-1229-sp-2i12",
-    "kd-1224-sp",
-    "gp-1225-sp",
-    "gp-1224-sp",
-    "ys-1225-sp",
-    "wt-1225-sp",
-    "wt-1222-sp",
-    "wt-1223-sp",
-    "wt-1224-sp"
-   ],
-   "errors": [
-    {
-     "id": "kd-1225-sp",
-     "msg": "RuntimeError: 극장 '건대입구'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
-    },
-    {
-     "id": "ys-1224-sp",
-     "msg": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
-    },
-    {
-     "id": "ys-1228-sp",
-     "msg": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
-    },
-    {
-     "id": "ys-1229-sp",
-     "msg": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
-    },
-    {
-     "id": "ys-1230-sp",
-     "msg": "RuntimeError: 극장 '용산'을(를) 찾지 못함 (페이지가 바뀌었거나 접속이 막힘)"
-    }
-   ],
-   "url": "https://github.com/kstm100/openwatch/actions/runs/51191306046"
-  },
   {
    "t": "2026-12-23T08:21:43",
    "checked": [],
@@ -20082,6 +20065,29 @@
    ],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/51512445807"
+  },
+  {
+   "t": "2026-12-24T14:14:51",
+   "checked": [
+    "ys-1228-sp",
+    "ys-1229-sp",
+    "ys-1230-sp"
+   ],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1225-sp",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp"
+   ],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/51512445807"
   }
  ],
  "order": [
@@ -20100,7 +20106,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-24T14:05:52",
+ "updated": "2026-12-24T14:14:51",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
