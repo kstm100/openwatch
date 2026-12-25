@@ -48,9 +48,9 @@
    "date": "2026-12-22",
    "special": true,
    "release_date": "",
-   "p": 0.3001,
+   "p": 0.5526,
    "dleft": -4,
-   "interval_min": 60,
+   "interval_min": 20,
    "opened_at": "2026-12-14T21:55:38",
    "state": "ended",
    "shot": "data/shots/wt-1222-sp.png",
@@ -119,9 +119,9 @@
    "date": "2026-12-23",
    "special": true,
    "release_date": "",
-   "p": 0.253,
+   "p": 0.504,
    "dleft": -3,
-   "interval_min": 60,
+   "interval_min": 20,
    "opened_at": "2026-12-14T21:55:38",
    "state": "ended",
    "shot": "data/shots/wt-1223-sp.png",
@@ -190,9 +190,9 @@
    "date": "2026-12-24",
    "special": true,
    "release_date": "",
-   "p": 0.2097,
+   "p": 0.4541,
    "dleft": -2,
-   "interval_min": 60,
+   "interval_min": 20,
    "opened_at": "2026-12-14T21:55:38",
    "state": "ended",
    "shot": "data/shots/wt-1224-sp.png",
@@ -2029,9 +2029,9 @@
    "date": "2026-12-24",
    "special": true,
    "release_date": "",
-   "p": 0.2097,
+   "p": 0.4541,
    "dleft": -2,
-   "interval_min": 60,
+   "interval_min": 20,
    "state": "ended",
    "shot": "data/shots/ys-1224-sp.png",
    "last_checked": "2026-12-23T13:41:28",
@@ -5037,7 +5037,7 @@
    "date": "2026-12-28",
    "special": true,
    "release_date": "",
-   "p": 0.0885,
+   "p": 0.2446,
    "dleft": 2,
    "interval_min": 10,
    "state": "open",
@@ -8052,7 +8052,7 @@
    "date": "2026-12-29",
    "special": true,
    "release_date": "",
-   "p": 0.0713,
+   "p": 0.2007,
    "dleft": 3,
    "interval_min": 10,
    "state": "open",
@@ -8077,19 +8077,6 @@
   },
   "ys-1230-sp": {
    "history": [
-    {
-     "t": "2026-12-24T11:13:21",
-     "p": 0.959,
-     "dom": 0,
-     "cnn": [
-      0.692,
-      0.308,
-      0.0
-     ],
-     "note": "",
-     "state": "before",
-     "sec": 17.1
-    },
     {
      "t": "2026-12-24T11:22:43",
      "p": 0.959,
@@ -11976,6 +11963,19 @@
      "note": "",
      "state": "before",
      "sec": 22.6
+    },
+    {
+     "t": "2026-12-26T06:02:08",
+     "p": 0.163,
+     "dom": 0,
+     "cnn": [
+      0.666,
+      0.334,
+      0.0
+     ],
+     "note": "",
+     "state": "before",
+     "sec": 21.6
     }
    ],
    "movie": "",
@@ -11984,15 +11984,15 @@
    "date": "2026-12-30",
    "special": true,
    "release_date": "",
-   "p": 0.0575,
+   "p": 0.1634,
    "dleft": 4,
    "interval_min": 10,
    "state": "before",
    "shot": "data/shots/ys-1230-sp.png",
-   "last_checked": "2026-12-26T05:53:31",
+   "last_checked": "2026-12-26T06:02:08",
    "last": {
-    "t": "2026-12-26T05:53:31",
-    "p": 0.058,
+    "t": "2026-12-26T06:02:08",
+    "p": 0.163,
     "dom": 0,
     "cnn": [
      0.666,
@@ -12001,7 +12001,7 @@
     ],
     "note": "",
     "state": "before",
-    "sec": 22.6
+    "sec": 21.6
    },
    "added": null,
    "via": null
@@ -13824,9 +13824,9 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.1701,
+   "p": 0.4042,
    "dleft": -1,
-   "interval_min": 60,
+   "interval_min": 20,
    "state": "ended",
    "shot": "data/shots/kd-1225-sp.png",
    "last_checked": "2026-12-23T13:41:28",
@@ -15721,9 +15721,9 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.2097,
+   "p": 0.4541,
    "dleft": -2,
-   "interval_min": 60,
+   "interval_min": 20,
    "state": "ended",
    "shot": "data/shots/kd-1224-sp.png",
    "last_checked": "2026-12-16T18:15:35",
@@ -15766,9 +15766,9 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.1701,
+   "p": 0.4042,
    "dleft": -1,
-   "interval_min": 60,
+   "interval_min": 20,
    "opened_at": "2026-12-15T17:07:25",
    "state": "ended",
    "shot": "data/shots/gp-1225-sp.png",
@@ -15811,9 +15811,9 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.2097,
+   "p": 0.4541,
    "dleft": -2,
-   "interval_min": 60,
+   "interval_min": 20,
    "opened_at": "2026-12-15T17:07:25",
    "state": "ended",
    "shot": "data/shots/gp-1224-sp.png",
@@ -15862,9 +15862,9 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.1701,
+   "p": 0.4042,
    "dleft": -1,
-   "interval_min": 60,
+   "interval_min": 20,
    "state": "ended",
    "last_checked": "2026-12-15T17:17:42",
    "last": {
@@ -15907,9 +15907,9 @@
    "release_date": "",
    "added": "2026-12-15T17:04:55",
    "via": "크리스마스 미리 등록",
-   "p": 0.1701,
+   "p": 0.4042,
    "dleft": -1,
-   "interval_min": 60,
+   "interval_min": 20,
    "opened_at": "2026-12-15T17:07:25",
    "state": "ended",
    "shot": "data/shots/wt-1225-sp.png",
@@ -15952,7 +15952,7 @@
    "release_date": "",
    "added": "2026-12-15T19:21:34",
    "via": "issue #1",
-   "p": 0.0713,
+   "p": 0.2007,
    "dleft": 3,
    "interval_min": 10,
    "opened_at": "2026-12-15T19:23:04",
@@ -15975,29 +15975,6 @@
   }
  },
  "runs": [
-  {
-   "t": "2026-12-25T01:40:03",
-   "checked": [
-    "ys-1230-sp"
-   ],
-   "skipped": [
-    "wt-1229-sp-2i12",
-    "kd-1225-sp",
-    "kd-1224-sp",
-    "gp-1225-sp",
-    "gp-1224-sp",
-    "ys-1225-sp",
-    "wt-1225-sp",
-    "wt-1222-sp",
-    "wt-1223-sp",
-    "wt-1224-sp",
-    "ys-1224-sp",
-    "ys-1228-sp",
-    "ys-1229-sp"
-   ],
-   "errors": [],
-   "url": "https://github.com/kstm100/openwatch/actions/runs/51622915532"
-  },
   {
    "t": "2026-12-25T01:48:30",
    "checked": [
@@ -20574,6 +20551,29 @@
    ],
    "errors": [],
    "url": "https://github.com/kstm100/openwatch/actions/runs/51846015359"
+  },
+  {
+   "t": "2026-12-26T06:02:08",
+   "checked": [
+    "ys-1230-sp"
+   ],
+   "skipped": [
+    "wt-1229-sp-2i12",
+    "kd-1225-sp",
+    "kd-1224-sp",
+    "gp-1225-sp",
+    "gp-1224-sp",
+    "ys-1225-sp",
+    "wt-1225-sp",
+    "wt-1222-sp",
+    "wt-1223-sp",
+    "wt-1224-sp",
+    "ys-1224-sp",
+    "ys-1228-sp",
+    "ys-1229-sp"
+   ],
+   "errors": [],
+   "url": "https://github.com/kstm100/openwatch/actions/runs/51846015359"
   }
  ],
  "order": [
@@ -20592,7 +20592,7 @@
   "ys-1229-sp",
   "ys-1230-sp"
  ],
- "updated": "2026-12-26T05:53:31",
+ "updated": "2026-12-26T06:02:08",
  "_ids": [
   "wt-1229-sp-2i12",
   "kd-1225-sp",
